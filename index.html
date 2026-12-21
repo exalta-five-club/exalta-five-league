@@ -406,7 +406,7 @@ if(!m){b.innerHTML='<p class="empty">Pas encore de match.</p>';return}
 const t=tally(m.id),max=t[0]?.pts||1;
 if(!t.length){b.innerHTML=`<p class="res">${scoreLine(m)}</p><p class="empty">Aucun vote pour ce match pour l’instant.</p>`;return}
 b.innerHTML=`<p class="res">${scoreLine(m)}</p><div class="two"><div><div class="pc">${mvpCard(t[0],m)}</div><p class="prt" hidden><button type="button" class="dl" data-k="mvp" data-f="png">Télécharger l’image</button><button type="button" class="dl" data-k="mvp" data-f="pdf">PDF à imprimer</button></p><p class="dlmsg" role="status"></p>${m.open?'<p style="text-align:center;margin-top:12px"><span class="prov">Classement provisoire, vote en cours</span></p>':''}</div>
-<div><table><thead><tr><th>#</th><th>Joueur</th><th style="text-align:right">Points</th></tr></thead><tbody>${t.map((r,i)=>`<tr><td>${i+1}</td><td>${av(r.id)}${esc(pName(r.id))}<div class="bar" style="width:${Math.round(r.pts/max*100)}%"></div></td><td class="n">${r.pts}</td></tr>`).join('')}</tbody></table>
+<div><table><thead><tr><th>#</th><th>Joueur</th><th style="text-align:right">Points</th></tr></thead><tbody>${t.map((r,i)=>`<tr><td>${i+1}</td><td><button type="button" class="plink" data-fiche="${esc(r.id)}">${av(r.id)}${esc(pName(r.id))}</button><div class="bar" style="width:${Math.round(r.pts/max*100)}%"></div></td><td class="n">${r.pts}</td></tr>`).join('')}</tbody></table>
 <p class="sub" style="margin-top:10px;font-size:14px">${voters(m.id)} votant(s) · 3 points au 1er, 2 au 2e, 1 au 3e.</p></div></div>`;}
 $('mSel').onchange=renderMvp;
 
@@ -565,8 +565,8 @@ ${whoLine()?`<p class="who" style="margin-top:18px">${whoLine()}</p>`:`<label cl
 <textarea class="relance" id="relTxt" readonly aria-label="Message de relance">${esc(pollMsg(s,pd))}</textarea>
 <div class="row" style="margin-top:8px"><button type="button" id="relCopy">Copier le message</button></div><p class="msg" id="cMsg" role="status"></p>
 ${admin?`<h3 style="margin:24px 0 6px">Fermer le sondage et fixer le jour</h3><p class="sub" style="margin:0 0 8px">Le sondage se ferme, la date est fixée, et les joueurs dispo ce jour-là sont inscrits automatiquement. Les autres peuvent ensuite répondre : je viens, je peux pas, supporter.</p><div class="row">${pd.per.map(x=>`<button type="button" class="primary pick" data-d="${esc(x.dt)}">Valider ${esc(fmtDate(x.dt))} (${x.ids.length})</button>`).join('')}</div>`:''}
-</div><div class="lst">${pd.per.map(x=>`<h3>${esc(dayName(x.dt))} (${x.ids.length})</h3>${x.ids.length?`<ul>${x.ids.map(id=>`<li>${av(id)}<span>${esc(pName(id))}</span></li>`).join('')}</ul>`:'<p class="sub">Personne pour l’instant.</p>'}`).join('')}
-${pd.none.length?`<h3>Pas encore répondu (${pd.none.length})</h3><ul>${pd.none.map(id=>`<li>${av(id)}<span>${esc(pName(id))}</span></li>`).join('')}</ul>`:''}</div></div>`;
+</div><div class="lst">${pd.per.map(x=>`<h3>${esc(dayName(x.dt))} (${x.ids.length})</h3>${x.ids.length?`<ul>${x.ids.map(id=>`<li><button type="button" class="plink" data-fiche="${esc(id)}">${av(id)}<span>${esc(pName(id))}</span></button></li>`).join('')}</ul>`:'<p class="sub">Personne pour l’instant.</p>'}`).join('')}
+${pd.none.length?`<h3>Pas encore répondu (${pd.none.length})</h3><ul>${pd.none.map(id=>`<li><button type="button" class="plink" data-fiche="${esc(id)}">${av(id)}<span>${esc(pName(id))}</span></button></li>`).join('')}</ul>`:''}</div></div>`;
 if($('me5'))$('me5').onchange=()=>{$('me').value=$('me5').value;$('me').onchange();renderFive()};
 b.querySelectorAll('.pollbtn').forEach(x=>x.onclick=async()=>{const me=$('me').value;if(!me||!db||!uid)return;const cur=(myRsvp?.r?.[s.id])||{};const d={...(cur.d||{})};d[x.dataset.d]=!d[x.dataset.d];const now=Date.now();
 const next={...(myRsvp||{}),as:me,r:{...(myRsvp?.r||{}),[s.id]:{...cur,d,t:now,j:cur.j||now}}};try{await db.doc('rsvp/'+uid).set(next);myRsvp=next;renderFive()}catch(e){$('pMsg').textContent='Ta réponse n’a pas pu être enregistrée.'}});
