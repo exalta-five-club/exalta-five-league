@@ -212,6 +212,28 @@ button.link{background:none;border:0;color:var(--navy);text-decoration:underline
 .lp-btn:hover{background:#2fb8a1}.lp .link{display:block;margin:10px auto 0}
 body.ro .rsvp,body.ro #fanForm,body.ro details,body.ro #vBody button,body.ro .pollbtn,body.ro #me,body.ro #me5,body.ro label[for=me],body.ro label[for=me5]{pointer-events:none;opacity:.55}
 body.ro #status{background:#fff6dc;color:#5a4300;border:1px solid #f0d58a;border-radius:10px;padding:10px 14px}
+.plink{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:36px}.plink:hover span,.plink:hover{text-decoration:underline}
+.fm-in{max-width:560px;text-align:left;max-height:92vh;overflow:auto}.fm-in h2{text-align:center}.fm-in>p{text-align:center}
+.fg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:6px 0 12px}.fg2 .full{grid-column:1/-1}.fg2 input,.fg2 select{width:100%}
+.fm-in .lp-btn{width:100%;border:0;cursor:pointer;font:inherit;font-weight:700}
+.fc-in{max-width:520px;text-align:left;position:relative;max-height:92vh;overflow:auto}.fc-x{position:absolute;right:10px;top:6px;font-size:20px;text-decoration:none}
+.fc-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}.fc-ph{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#e8eefc;flex:none}
+.fc-id{flex:1;min-width:0}.fc-nm{margin:0;font-family:'Mr Dafoe',cursive;font-size:40px;line-height:1}.fc-full{margin:2px 0;font-size:20px;font-weight:700;color:var(--navy)}.fc-fl{margin:0;display:flex;align-items:center;gap:8px}.fc-fl .fg{width:30px;height:20px}
+.fc-num{font-size:44px;font-weight:800;color:var(--teal);line-height:1}
+.fc-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.fc-info dt{font-size:12px;color:var(--soft)}.fc-info dd{margin:0;font-weight:700}
+.fc-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.fc-st div{background:#f1f5fb;border-radius:10px;padding:8px;text-align:center}.fc-st b{display:block;font-size:22px}.fc-st span{font-size:12px;color:var(--soft)}
+.fc-in h3{margin:6px 0}.fc-ms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.fc-ms li{display:flex;align-items:center;gap:10px}
+.r{display:inline-flex;width:26px;height:26px;border-radius:6px;align-items:center;justify-content:center;font-weight:800;color:#fff}.r.V{background:#1f9d55}.r.N{background:#8a94a6}.r.D{background:#c0262d}
+@media(max-width:560px){.fg2{grid-template-columns:minmax(0,1fr)}.fc-st{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fc-card{width:min(260px,80%);margin:4px auto 14px}
+.potm.gold{background:linear-gradient(160deg,#fff7d1,#d4af37 30%,#fff3c4 50%,#a87b1f 75%,#f5dc8a)}
+.potm.gold .in{color:#3b2a05;background:linear-gradient(118deg,transparent 0 60%,rgba(255,255,255,.25) 60% 61%,transparent 61%),linear-gradient(62deg,transparent 0 25%,rgba(255,255,255,.18) 25% 26%,transparent 26%),radial-gradient(circle at 80% 30%,rgba(255,255,255,.5),transparent 40%),radial-gradient(ellipse at 50% 35%,#f6e39c,#e2c25e 55%,#b98d2a)}
+.potm.gold .in::before{display:none}
+.potm.gold .mo{text-shadow:none}.potm.gold .mo span{color:#5a400a}.potm.gold .mo i{background:#7a5a14}
+.potm.gold .nm{color:#2c1f02;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.potm.gold .st em{color:#6b4e10}.potm.gold .st strong{color:#2c1f02}
+.potm.gold .ph{filter:drop-shadow(0 6px 10px rgba(80,55,0,.35))}
+.potm.gold .lkt svg text{fill:#2c1f02}
 .av{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;vertical-align:middle;margin-right:8px;background:var(--line);display:inline-grid;place-items:center;font-size:13px;font-weight:700;color:var(--soft)}
 .fut .pts{font-weight:700;font-size:15px;letter-spacing:2px}
 .fut .dt{font-size:13px;color:#e6ebff;letter-spacing:1px}
@@ -269,13 +291,14 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 <h3 style="margin:28px 0 4px">Matchs</h3>
 <div id="mList"></div>
 <div id="seedBox" hidden style="margin:20px 0"><p class="sub">La base est vide : importe les 16 joueurs de départ avec leurs photos.</p><button type="button" class="primary" id="seedBtn">Importer les joueurs</button></div>
+<div id="ctBox"></div>
 <h3 style="margin:28px 0 4px">Sauvegarde</h3><p class="sub" style="margin:0 0 8px">Télécharge toutes les données (joueurs, matchs, votes, inscriptions) dans un fichier. À faire une fois par mois.</p><div class="row"><button type="button" id="backupBtn">Télécharger une sauvegarde</button></div><p class="msg" id="backupMsg" role="status"></p>
 <h3 style="margin:28px 0 4px">Ajouter un joueur</h3>
 <form id="newPlayer" class="row"><input type="text" id="pName" placeholder="Prénom ou surnom" aria-label="Nom du joueur" required><button type="submit">Ajouter</button></form>
 </div>
 </section>
 </main>
-<footer class="wrap" style="padding:0 16px 40px;color:var(--soft);font-size:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span id="authInfo"></span><button type="button" id="loginBtn">Se connecter avec Google</button><button type="button" id="logoutBtn" hidden>Se déconnecter</button></footer>
+<footer class="wrap" style="padding:0 16px 40px;color:var(--soft);font-size:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span id="authInfo"></span><button type="button" id="loginBtn">Se connecter avec Google</button><button type="button" id="ficheBtn" hidden>Ma fiche joueur</button><button type="button" id="logoutBtn" hidden>Se déconnecter</button></footer>
 
 <script>
 {
@@ -287,7 +310,7 @@ const fmtDate=d=>{if(!d)return'';const[y,m,dd]=d.split('-').map(Number);const t=
 const monthKey=d=>(d||'').slice(0,7);
 const monthName=k=>{const[y,m]=k.split('-').map(Number);return MONTHS[m-1]+' '+y};
 let db=null,user=null,uid=null,admin=false;
-let players=[],matches=[],votes=[],myDoc=null,draft=[];
+let players=[],matches=[],votes=[],myDoc=null,draft=[];let profiles=[],myProfile=null,privs=[];
 const pName=id=>(players.find(p=>p.id===id)||{}).name||'?';
 const pPhoto=id=>{const u=(players.find(p=>p.id===id)||{}).photo;return typeof u==='string'&&/^photos\/[a-z0-9-]+\.(png|jpg|jpeg|webp)$/.test(u)?u:''};
 const av=id=>{const u=pPhoto(id);return u?`<img class="av" src="${u}" alt="">`:`<span class="av ini">${esc(pName(id).slice(0,1))}</span>`};
@@ -316,7 +339,7 @@ const openMatch=()=>matches.filter(m=>m.open).sort((a,b)=>b.date.localeCompare(a
 
 /* VOTER */
 let changing=false;
-function claimed(){const c={};for(const d of [...votes,...rsvps]){if(!d.as||d.id===uid||/^(orga|demo)-/.test(d.id))continue;c[d.as]=true}return c}
+function claimed(){const c=claimedP();for(const d of [...votes,...rsvps]){if(!d.as||d.id===uid||/^(orga|demo)-/.test(d.id))continue;c[d.as]=true}return c}
 function meOptions(cur){const c=claimed();return'<option value="">— Choisis ton nom —</option>'+players.map(p=>`<option value="${esc(p.id)}" ${p.id===cur?'selected':''} ${c[p.id]&&p.id!==cur?'disabled':''}>${esc(p.name)}${c[p.id]&&p.id!==cur?' (déjà pris)':''}</option>`).join('')}
 function whoLine(){const me=$('me').value;return me&&!changing?`Tu es <b>${esc(pName(me))}</b> <button type="button" class="link whochg">Pas toi ?</button>`:''}
 function renderMe(){const sel=$('me'),cur=sel.value||myDoc?.as||myRsvp?.as||'';sel.innerHTML=meOptions(cur);sel.value=cur||'';
@@ -358,6 +381,11 @@ b.innerHTML=`<p class="res">${scoreLine(m)}</p><div class="two"><div><div class=
 $('mSel').onchange=renderMvp;
 
 const FLAG={
+it:'<rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/>',
+ci:'<rect width="10" height="20" fill="#f77f00"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#009e60"/>',
+sn:'<rect width="10" height="20" fill="#00853f"/><rect x="10" width="10" height="20" fill="#fdef42"/><rect x="20" width="10" height="20" fill="#e31b23"/><path d="M15,6.5 L16,9.3 19,9.3 16.6,11 17.5,13.8 15,12.1 12.5,13.8 13.4,11 11,9.3 14,9.3Z" fill="#00853f"/>',
+dz:'<rect width="15" height="20" fill="#006233"/><rect x="15" width="15" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#d21034"/><circle cx="16.3" cy="10" r="4" fill="#fff"/><path d="M17.2,8.2 L17.8,9.6 19.3,9.6 18.1,10.5 18.6,11.9 17.2,11 15.9,11.9 16.4,10.5 15.2,9.6 16.7,9.6Z" fill="#d21034"/>',
+tn:'<rect width="30" height="20" fill="#e70013"/><circle cx="15" cy="10" r="5.5" fill="#fff"/><circle cx="15" cy="10" r="4" fill="#e70013"/><circle cx="16" cy="10" r="3.2" fill="#fff"/><path d="M15.8,8.3 L16.3,9.6 17.7,9.6 16.6,10.4 17,11.8 15.8,10.9 14.6,11.8 15,10.4 13.9,9.6 15.3,9.6Z" fill="#e70013"/>',
 fr:'<rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#0055a4"/><rect x="20" width="10" height="20" fill="#ef4135"/>',
 ro:'<rect width="10" height="20" fill="#002b7f"/><rect x="10" width="10" height="20" fill="#fcd116"/><rect x="20" width="10" height="20" fill="#ce1126"/>',
 pt:'<rect width="30" height="20" fill="#ff0000"/><rect width="12" height="20" fill="#006600"/><circle cx="12" cy="10" r="4.2" fill="#ffcc00"/><circle cx="12" cy="10" r="2.6" fill="#ff0000"/><rect x="10.8" y="8.4" width="2.4" height="3.4" rx=".6" fill="#fff"/>',
@@ -366,7 +394,7 @@ my:'<rect width="30" height="20" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>`<rect 
 es:'<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>',
 gp:'<rect width="30" height="10" fill="#d21034"/><rect y="10" width="30" height="10" fill="#007a3d"/><path d="M15,5.4 L16.1,8.6 19.4,8.6 16.7,10.6 17.7,13.8 15,11.8 12.3,13.8 13.3,10.6 10.6,8.6 13.9,8.6Z" fill="#fcd116"/>'};
 const NAT={'nicolas-risco':'ro','risco-jr':'ro',mitun:'ta',kirushan:'ta',theo:'pt',fred:'pt',houssam:'ma',faris:'my',akmal:'my',lukas:'es',laeny:'gp'};
-function flagOf(id){const c=NAT[id]||'fr';if(c==='ta')return'<img class="fg" src="assets/tamil.png" alt="">';return`<svg class="fg" viewBox="0 0 30 20" aria-hidden="true">${FLAG[c]}</svg>`}
+function flagOf(id){const c=natOf(id);if(c==='ta')return'<img class="fg" src="assets/tamil.png" alt="">';return`<svg class="fg" viewBox="0 0 30 20" aria-hidden="true">${FLAG[c]}</svg>`}
 function lockup(){return`<div class="lk"><img class="cr" src="assets/crest.png" alt=""><div class="lkt"><img src="assets/exalta.png" alt="EXALTA"><svg viewBox="0 0 543 64" aria-label="Five League"><text x="2" y="54" textLength="539" lengthAdjust="spacing" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="62" fill="#fff">FIVE LEAGUE</text></svg></div></div>`}
 function badges(id){return`<div class="bdg">${flagOf(id)}<img class="cr" src="assets/crest.png" alt=""></div>`}
 const MO3=['JAN','FÉV','MARS','AVR','MAI','JUIN','JUIL','AOÛT','SEPT','OCT','NOV','DÉC'];
@@ -376,7 +404,7 @@ return`<div class="potm" role="img" aria-label="Carte joueur ${k==='all'?'de la 
 <div class="mo"><b>${mo}</b><span>${k==='all'?'POTS':'POTM'}</span><i></i>${flagOf(r.id)}${yr?`<small>${yr}</small>`:''}</div>
 <div class="bot"><span class="nm">${esc(pName(r.id))}</span>
 <div class="st"><div><em>MATCHS</em><strong>${r.j}</strong></div><div><em>VICT.</em><strong>${r.w}</strong></div><div><em>VOTES</em><strong>${r.votes}</strong></div><div><em>MVP</em><strong>${r.mvp}</strong></div></div>
-${lockup()}</div></div></div>`}
+${lockup().replace('assets/exalta.png','assets/exalta-navy.png')}</div></div></div>`}
 function mvpCard(r,m){const u=pPhoto(r.id),d=m.date||'',mo=d?MO3[+d.slice(5,7)-1]:'',dd=d?String(+d.slice(8,10)):'';
 const inA=(m.teamA||[]).includes(r.id),inB=(m.teamB||[]).includes(r.id);let res='—';
 if(m.result==='N'&&(inA||inB))res='N';else if((m.result==='A'&&inA)||(m.result==='B'&&inB))res='V';else if(m.result&&(inA||inB))res='D';
@@ -391,7 +419,7 @@ ${lockup()}</div></div></div>`}
 /* export carte : image et PDF */
 const CARDS={};const DL={save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}};document.body.classList.add('can-dl');
 function loadImg(src){return new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src})}
-function flagImg(id){const c=NAT[id]||'fr';if(c==='ta')return loadImg('assets/tamil.png');
+function flagImg(id){const c=natOf(id);if(c==='ta')return loadImg('assets/tamil.png');
 return loadImg(URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="300" height="200">${FLAG[c]}</svg>`],{type:'image/svg+xml'})))}
 async function renderCard(c){
 const W=900,H=Math.round(W*4.35/3),f=W/340,red=c.kind==='mvp',cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
@@ -449,7 +477,7 @@ if(!rows.length){b.innerHTML='<p class="empty">Pas encore de match sur cette pé
 const byV=[...rows].sort((a,b)=>b.votes-a.votes||b.mvp-a.mvp||b.pts-a.pts),best=byV[0];
 const table=[...rows].sort((a,b)=>b.pts-a.pts||b.w-a.w||b.votes-a.votes);const anyOpen=ms.some(m=>m.open),lbl=k==='all'?'LA SAISON':monthName(k).toUpperCase();
 b.innerHTML=`<div class="two"><div>${best.votes?'<div class="pc">'+potmCard(best,k)+'</div><p class="prt" hidden><button type="button" class="dl" data-k="potm" data-f="png">Télécharger l’image</button><button type="button" class="dl" data-k="potm" data-f="pdf">PDF à imprimer</button></p><p class="dlmsg" role="status"></p>':'<p class="empty">Pas encore de votes MVP sur cette période.</p>'}${anyOpen&&best.votes?'<p style="text-align:center;margin-top:12px"><span class="prov">Provisoire, un vote est encore ouvert</span></p>':''}</div>
-<div><h3 style="margin:0 0 6px">Classement</h3><div class="scroll"><table><thead><tr><th>#</th><th>Joueur</th><th style="text-align:right" title="Matchs joués">J</th><th style="text-align:right" title="Gagnés">G</th><th style="text-align:right" title="Nuls">N</th><th style="text-align:right" title="Perdus">P</th><th style="text-align:right">Pts</th><th style="text-align:right" title="Points de vote MVP">Votes</th><th style="text-align:right">MVP</th></tr></thead><tbody>${table.map((r,i)=>`<tr><td>${i+1}</td><td>${av(r.id)}${esc(pName(r.id))}</td><td class="n">${r.j}</td><td class="n">${r.w}</td><td class="n">${r.d}</td><td class="n">${r.l}</td><td class="n" style="color:var(--tealtxt)">${r.pts}</td><td class="n">${r.votes}</td><td class="n">${r.mvp}</td></tr>`).join('')}</tbody></table></div>
+<div><h3 style="margin:0 0 6px">Classement</h3><div class="scroll"><table><thead><tr><th>#</th><th>Joueur</th><th style="text-align:right" title="Matchs joués">J</th><th style="text-align:right" title="Gagnés">G</th><th style="text-align:right" title="Nuls">N</th><th style="text-align:right" title="Perdus">P</th><th style="text-align:right">Pts</th><th style="text-align:right" title="Points de vote MVP">Votes</th><th style="text-align:right">MVP</th></tr></thead><tbody>${table.map((r,i)=>`<tr><td>${i+1}</td><td><button type="button" class="plink" data-fiche="${esc(r.id)}">${av(r.id)}${esc(pName(r.id))}</button></td><td class="n">${r.j}</td><td class="n">${r.w}</td><td class="n">${r.d}</td><td class="n">${r.l}</td><td class="n" style="color:var(--tealtxt)">${r.pts}</td><td class="n">${r.votes}</td><td class="n">${r.mvp}</td></tr>`).join('')}</tbody></table></div>
 <p class="sub" style="margin-top:10px;font-size:14px">${ms.length} match(s). Pts : 3 la victoire, 1 le nul, 0 la défaite. Le joueur du mois est celui qui a le plus de points de vote MVP.</p></div></div>`;}
 $('moSel').onchange=renderMois;
 
@@ -521,7 +549,7 @@ function renderFive(){const b=$('fBody');if(!b)return;const s=curSess();$('fAdmi
 if(!s){b.innerHTML='<p class="empty">Pas de five prévu pour l’instant. Le prochain créneau apparaîtra ici.</p>';renderTeams(null);return}
 if(s.poll&&(s.dates||[]).length>1){renderPoll(s,b);renderTeams(null);return}
 const a=answers(s.id),n=+s.places||10,inn=a.yes,wait=[],subs=Math.max(0,a.yes.length-n),me=$('me').value,mine=me?a.by[me]?.s:null;
-const li=(id,extra='')=>`<li>${av(id)}<span>${esc(pName(id))}</span>${extra}</li>`;
+const li=(id,extra='')=>`<li><button type="button" class="plink" data-fiche="${esc(id)}">${av(id)}<span>${esc(pName(id))}</span></button>${extra}</li>`;
 b.innerHTML=`<div class="sess"><div>
 <p class="when">${esc(sessTitle(s))}</p><p class="where">${esc(s.field||'')} · Five Arena Meaux, 5 place de Beauval, Meaux</p>
 <div class="count"><b>${inn.length}${inn.length<n?'/'+n:''}</b><span>${inn.length<n?'il manque '+(n-inn.length)+' joueur'+(n-inn.length>1?'s':''):subs?'inscrits · '+n+' + '+subs+' remplaçant'+(subs>1?'s':''):'Complet'}</span></div>
@@ -651,20 +679,84 @@ ov.innerHTML=`<div class="lp-in"><svg viewBox="0 0 100 100" class="lp-ic" aria-h
 <button type="button" class="lp-btn lp-go">Se connecter avec Google</button><button type="button" class="link lp-x">Juste regarder la page</button></div>`;
 document.body.appendChild(ov);ov.querySelector('.lp-go').onclick=async()=>{ov.remove();await googleLogin()};ov.querySelector('.lp-x').onclick=()=>ov.remove();ov.querySelector('.lp-go').focus()}
 
+
+/* FICHES JOUEURS */
+const ORIG=[['fr','France'],['pt','Portugal'],['es','Espagne'],['it','Italie'],['ro','Roumanie'],['ma','Maroc'],['dz','Algérie'],['tn','Tunisie'],['sn','Sénégal'],['ci','Côte d’Ivoire'],['gp','Guadeloupe'],['ta','Tamoul (Sri Lanka)'],['my','Malaisie']];
+const POSTES=['Gardien','Défenseur','Milieu','Attaquant','Polyvalent'];
+function profOf(id){return profiles.find(p=>p.player===id)}
+function natOf(id){const p=profOf(id);if(p&&p.origine&&(FLAG[p.origine]||p.origine==='ta'))return p.origine;return NAT[id]||'fr'}
+function claimedP(){const c={};for(const p of profiles){if(p.player&&p.id!==uid)c[p.player]=true}return c}
+function ficheForm(){if(!uid||document.querySelector('.fm'))return;const pr=myProfile||{},priv=privs.find(x=>x.id===uid)||{},c=claimedP();
+const ov=document.createElement('div');ov.className='lp fm';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','fmT');
+ov.innerHTML=`<form class="lp-in fm-in"><h2 id="fmT">Ta fiche joueur</h2><p>Une seule fois : elle apparaîtra quand on clique sur ton nom dans le classement.</p>
+<div class="fg2"><div class="full"><label class="f" for="fmP">Je suis</label><select id="fmP" required><option value="">— Choisis ton nom —</option>${players.map(p=>`<option value="${esc(p.id)}" ${pr.player===p.id?'selected':''} ${c[p.id]&&pr.player!==p.id?'disabled':''}>${esc(p.name)}${c[p.id]&&pr.player!==p.id?' (déjà pris)':''}</option>`).join('')}<option value="__new" ${pr.id&&!pr.player?'selected':''}>Je ne suis pas dans la liste</option></select></div>
+<div><label class="f" for="fmPr">Prénom</label><input id="fmPr" required maxlength="30" value="${esc(pr.prenom||'')}"></div>
+<div><label class="f" for="fmNo">Nom</label><input id="fmNo" maxlength="40" value="${esc(pr.nom||'')}"></div>
+<div><label class="f" for="fmNa">Date de naissance</label><input id="fmNa" type="date" value="${esc(priv.naissance||'')}"></div>
+<div><label class="f" for="fmPo">Poste préféré</label><select id="fmPo"><option value="">—</option>${POSTES.map(x=>`<option ${pr.poste===x?'selected':''}>${x}</option>`).join('')}</select></div>
+<div><label class="f" for="fmNu">Numéro préféré</label><input id="fmNu" type="number" min="1" max="99" value="${esc(pr.numero||'')}"></div>
+<div><label class="f" for="fmCl">Club préféré</label><input id="fmCl" maxlength="40" placeholder="PSG, Barça…" value="${esc(pr.club||'')}"></div>
+<div class="full"><label class="f" for="fmOr">Origine (drapeau sur tes cartes)</label><select id="fmOr">${ORIG.map(([k,n])=>`<option value="${k}" ${(pr.origine||'')===k?'selected':''}>${esc(n)}</option>`).join('')}</select></div></div>
+<p class="msg" id="fmMsg" role="status"></p><button type="submit" class="lp-btn">Enregistrer ma fiche</button><button type="button" class="link fm-x">Plus tard</button></form>`;
+document.body.appendChild(ov);
+if(!pr.origine){const g=natOf(pr.player||'');$('fmOr').value=g}
+$('fmP').onchange=()=>{const v=$('fmP').value;if(v&&v!=='__new'){if(!$('fmPr').value)$('fmPr').value=pName(v);$('fmOr').value=natOf(v)}};
+ov.querySelector('.fm-x').onclick=()=>{try{sessionStorage.setItem('fmLater','1')}catch(e){}ov.remove()};
+ov.querySelector('form').onsubmit=async e=>{e.preventDefault();const pl=$('fmP').value;if(!pl){$('fmMsg').textContent='Choisis ton nom.';return}
+const na=$('fmNa').value,data={player:pl==='__new'?null:pl,prenom:$('fmPr').value.trim().slice(0,30),nom:$('fmNo').value.trim().slice(0,40),annee:na?+na.slice(0,4):null,poste:$('fmPo').value,numero:$('fmNu').value?Math.max(1,Math.min(99,parseInt($('fmNu').value,10))):null,club:$('fmCl').value.trim().slice(0,40),origine:$('fmOr').value,at:Date.now()};
+try{await fsRef.doc('profiles/'+uid).set(data);const u=firebase.auth().currentUser;await fsRef.doc('private/'+uid).set({email:(u&&u.email)||'',naissance:na||''});myProfile={id:uid,...data};
+if(data.player){$('me').value=data.player;$('me').onchange()}ov.remove();renderAll()}catch(err){$('fmMsg').textContent='Enregistrement impossible : '+(err.code||err.message)}}}
+function ageOf(pr){if(!pr||!pr.annee)return'';return(new Date().getFullYear()-pr.annee)+' ans'}
+
+const PABR={Gardien:'GB','Défenseur':'DEF',Milieu:'MIL',Attaquant:'ATT',Polyvalent:'POL'};
+function goldCard(id,st){const pr=profOf(id)||{},u=pPhoto(id);
+return`<div class="potm gold" role="img" aria-label="Carte or de ${esc(pName(id))}"><div class="in">${u?`<img class="ph" src="${u}" alt="">`:''}
+<div class="mo"><b>${pr.numero?esc(pr.numero):'–'}</b><span>${esc(PABR[pr.poste]||'')}</span><i></i>${flagOf(id)}</div>
+<div class="bot"><span class="nm">${esc(pName(id))}</span>
+<div class="st"><div><em>MATCHS</em><strong>${st.j}</strong></div><div><em>VICT.</em><strong>${st.w}</strong></div><div><em>VOTES</em><strong>${st.votes}</strong></div><div><em>MVP</em><strong>${st.mvp}</strong></div></div>
+${lockup()}</div></div></div>`}
+
+function openFiche(id){const pr=profOf(id)||{},st=stats(matches).find(r=>r.id===id)||{j:0,w:0,d:0,l:0,pts:0,votes:0,mvp:0};
+const ms=matches.filter(m=>m.result&&((m.teamA||[]).includes(id)||(m.teamB||[]).includes(id))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+const res=m=>{const inA=(m.teamA||[]).includes(id);return m.result==='N'?'N':((m.result==='A')===inA?'V':'D')};
+const orig=(ORIG.find(o=>o[0]===natOf(id))||[])[1]||'';const u=pPhoto(id);
+const ov=document.createElement('div');ov.className='lp fc';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Fiche de '+pName(id));
+ov.innerHTML=`<div class="lp-in fc-in"><button type="button" class="link fc-x" aria-label="Fermer">✕</button>
+<div class="fc-card">${goldCard(id,st)}</div><div class="fc-top"><div class="fc-id"><p class="fc-full">${esc([pr.prenom,pr.nom].filter(Boolean).join(' '))}</p><p class="fc-fl">${flagOf(id)}<span>${esc(orig)}</span></p></div></div>
+<dl class="fc-info">${[['Poste',pr.poste],['Âge',ageOf(pr)],['Club préféré',pr.club]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')||'<p class="sub">Fiche pas encore remplie.</p>'}</dl>
+<div class="fc-st">${[['Matchs',st.j],['Victoires',st.w],['Nuls',st.d],['Défaites',st.l],['Points',st.pts],['Votes MVP',st.votes],['MVP',st.mvp]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
+${ms.length?`<h3>Derniers matchs</h3><ul class="fc-ms">${ms.map(m=>`<li><span class="r ${res(m)}">${res(m)}</span>${esc(fmtDate(m.date))}${m.scoreA!=null?` · ${m.scoreA}-${m.scoreB}`:''}</li>`).join('')}</ul>`:'<p class="sub">Pas encore de match joué.</p>'}</div>`;
+document.body.appendChild(ov);const close=()=>ov.remove();ov.querySelector('.fc-x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});ov.addEventListener('keydown',e=>{if(e.key==='Escape')close()});ov.querySelector('.fc-x').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fiche]');if(b)openFiche(b.dataset.fiche)});
+function renderContacts(){const b=$('ctBox');if(!b)return;if(!admin){b.innerHTML='';return}
+const rows=profiles.map(p=>({p,e:(privs.find(x=>x.id===p.id)||{}).email||''}));const loose=profiles.filter(p=>!p.player);
+b.innerHTML=`<h3 style="margin:28px 0 4px">Fiches et contacts</h3><p class="sub" style="margin:0 0 8px">${rows.length} joueur(s) connecté(s).</p>
+${loose.length?`<p style="margin:8px 0"><b>Pas dans la liste :</b></p>${loose.map(p=>`<div class="row" style="margin-bottom:6px"><span>${esc(p.prenom||'?')} ${esc(p.nom||'')}</span><button type="button" class="primary" data-addp="${esc(p.id)}">Ajouter comme joueur</button></div>`).join('')}`:''}
+${rows.length?`<div class="scroll"><table><thead><tr><th>Joueur</th><th>Nom complet</th><th>E-mail</th></tr></thead><tbody>${rows.map(({p,e})=>`<tr><td>${p.player?esc(pName(p.player)):'—'}</td><td>${esc([p.prenom,p.nom].filter(Boolean).join(' '))}</td><td>${esc(e)}</td></tr>`).join('')}</tbody></table></div>`:''}`;
+b.querySelectorAll('[data-addp]').forEach(x=>x.onclick=async()=>{const p=profiles.find(q=>q.id===x.dataset.addp);if(!p)return;let id=(p.prenom||'joueur').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'joueur';if(players.some(q=>q.id===id))id+='-'+Math.random().toString(36).slice(2,5);
+try{await fsRef.doc('players/'+id).set({name:p.prenom||'Joueur',photo:'photos/'+id+'.png'});await fsRef.doc('profiles/'+p.id).update({player:id})}catch(e){}})}
+
+let unP=null,unV=null;
+function maybeFiche(){if(uid&&!RO&&!myProfile){let later=false;try{later=!!sessionStorage.getItem('fmLater')}catch(e){}if(!later){if(players.length)ficheForm();else setTimeout(maybeFiche,800)}}}
+function listenProfiles(){if(unP)unP();if(unV){unV();unV=null}privs=[];
+unP=fsRef.collection('profiles').onSnapshot(q=>{profiles=q.docs.map(d=>({id:d.id,...d.data()}));myProfile=profiles.find(p=>p.id===uid)||null;if(myProfile&&myProfile.player&&$('me').value!==myProfile.player){$('me').value=myProfile.player}maybeFiche();renderAll();renderContacts()},()=>{});
+if(admin)unV=fsRef.collection('private').onSnapshot(q=>{privs=q.docs.map(d=>({id:d.id,...d.data()}));renderContacts()},()=>{});
+else if(uid)unV=fsRef.doc('private/'+uid).onSnapshot(d=>{privs=d.exists?[{id:uid,...d.data()}]:[]},()=>{})}
+
 function renderSeed(){const b=$('seedBox');if(!b)return;b.hidden=!(admin&&players.length===0)}
-function renderAuth(){const u=firebase.auth().currentUser;$('authInfo').textContent=admin?'Connecté en organisateur ('+u.email+')':(u&&u.email?'Connecté avec '+u.email:'');$('loginBtn').hidden=!!(u&&u.email);$('logoutBtn').hidden=!(u&&u.email)}
+function renderAuth(){const u=firebase.auth().currentUser;$('authInfo').textContent=admin?'Connecté en organisateur ('+u.email+')':(u&&u.email?'Connecté avec '+u.email:'');$('loginBtn').hidden=!!(u&&u.email);$('ficheBtn').hidden=!(u&&u.email);$('logoutBtn').hidden=!(u&&u.email)}
 (function(){
 if(!window.firebase||!window.FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||/COLLE/.test(FIREBASE_CONFIG.apiKey)){status('Configuration Firebase manquante : remplis le fichier firebase-config.js (voir le tuto).');return}
 firebase.initializeApp(FIREBASE_CONFIG);fsRef=firebase.firestore();db=fbDb(fsRef);const auth=firebase.auth();
-auth.onAuthStateChanged(async u=>{if(!u||u.isAnonymous){uid=null;admin=false;RO=true;document.body.classList.add('ro');$('orgaTab').hidden=true;route();renderAuth();listen();renderAll();status('Mode lecture : connecte-toi avec Google pour répondre et voter.');loginPop();return}
+auth.onAuthStateChanged(async u=>{if(!u||u.isAnonymous){uid=null;admin=false;RO=true;document.body.classList.add('ro');$('orgaTab').hidden=true;route();renderAuth();listen();listenProfiles();renderAll();status('Mode lecture : connecte-toi avec Google pour répondre et voter.');loginPop();return}
 RO=false;document.body.classList.remove('ro');status('');const lp=document.querySelector('.lp');if(lp)lp.remove();
 uid=u.uid;admin=!!(u.email&&window.ADMIN_EMAIL&&u.email.toLowerCase()===String(ADMIN_EMAIL).toLowerCase());
-$('orgaTab').hidden=!admin;route();renderAuth();renderSeed();listen();renderAll()});
+$('orgaTab').hidden=!admin;route();renderAuth();renderSeed();listen();listenProfiles();renderAll()});
 auth.getRedirectResult().catch(e=>{$('authInfo').textContent='Erreur de connexion : '+(e.code||e.message)});
 $('loginBtn').onclick=async()=>{await googleLogin()};$('loginBtn').dataset.x=1;const _old=async()=>{const pr=new firebase.auth.GoogleAuthProvider();
 try{await auth.signInWithPopup(pr)}catch(e){const c=e.code||'';if(/popup-blocked|popup-closed-by-user|cancelled-popup|operation-not-supported|web-storage/.test(c)){try{await auth.signInWithRedirect(pr);return}catch(e2){$('authInfo').textContent='Erreur de connexion : '+(e2.code||e2.message)}}
 else $('authInfo').textContent='Erreur de connexion : '+(c||e.message)+(c==='auth/unauthorized-domain'?' (ajoute exalta-five-league.github.io dans Firebase > Authentication > Paramètres > Domaines autorisés)':c==='auth/operation-not-allowed'?' (active Google dans Firebase > Authentication > Méthode de connexion)':'')}};
-$('logoutBtn').onclick=async()=>{try{await auth.signOut()}catch(e){}};
+$('ficheBtn').onclick=()=>ficheForm();$('logoutBtn').onclick=async()=>{try{await auth.signOut()}catch(e){}};
 $('seedBtn').onclick=async()=>{for(const [id,name] of SEED){try{await db.doc('players/'+id).set({name,photo:'photos/'+id+'.png'})}catch(e){}}};
 $('backupBtn').onclick=async()=>{const out={date:new Date().toISOString()};for(const c of ['players','matches','sessions','votes','rsvp']){const s=await fsRef.collection(c).get();out[c]=s.docs.map(d=>({id:d.id,...d.data()}))}
 const d=new Date(),n='sauvegarde-five-league-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';await DL.save({filename:n,data:JSON.stringify(out,null,1)});$('backupMsg').textContent='Sauvegarde téléchargée.'};

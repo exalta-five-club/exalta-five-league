@@ -29,5 +29,15 @@ service cloud.firestore {
       allow read: if true;
       allow write: if (isGoogle() && request.auth.uid == uid) || isAdmin();
     }
+
+    // Fiche joueur : tout le monde la voit, chacun ne modifie que la sienne
+    match /profiles/{uid} {
+      allow read: if true;
+      allow write: if (isGoogle() && request.auth.uid == uid) || isAdmin();
+    }
+    // E-mail et date de naissance : visibles seulement par la personne et l'organisateur
+    match /private/{uid} {
+      allow read, write: if (isGoogle() && request.auth.uid == uid) || isAdmin();
+    }
   }
 }
