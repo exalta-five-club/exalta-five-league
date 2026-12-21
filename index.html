@@ -54,11 +54,11 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
 <div class="brands"><div class="prof" id="prof"></div><a class="fa" href="https://five-arena.fr/reservation.html" target="_blank" rel="noopener noreferrer" aria-label="Réserver un terrain sur le site de Five Arena Meaux (nouvel onglet)"><img src="assets/five-arena.png" alt=""><span>Réserver ↗</span></a></div>
 </div>
 <nav aria-label="Sections">
-<a href="#five" data-tab="five">Prochain five</a>
-<a href="#voter" data-tab="voter">Voter</a>
-<a href="#mvp" data-tab="mvp">MVP du match</a>
-<a href="#mois" data-tab="mois">Classement et joueur du mois</a>
-<a href="#orga" data-tab="orga" id="orgaTab" hidden>Organisateur</a>
+<a href="#five" data-tab="five"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lf">Prochain five</span><span class="ls">Five</span></a>
+<a href="#voter" data-tab="voter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lf">Voter</span><span class="ls">Voter</span></a>
+<a href="#mvp" data-tab="mvp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM5 5H3v2a4 4 0 0 0 4 4M19 5h2v2a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lf">MVP du match</span><span class="ls">MVP</span></a>
+<a href="#mois" data-tab="mois"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lf">Classement et joueur du mois</span><span class="ls">Classement</span></a>
+<a href="#orga" data-tab="orga" id="orgaTab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lf">Organisateur</span><span class="ls">Orga</span></a>
 </nav>
 </div>
 </header>
@@ -109,8 +109,8 @@ textarea.relance{width:100%;min-height:150px;border:1px solid var(--line);border
 <div class="panel" id="fAdmin" hidden style="margin-top:18px">
 <h3 style="margin:0 0 4px">Organisateur</h3>
 <form id="newSess">
-<p class="sub" style="margin:0 0 12px">Crée le prochain créneau. Il remplace celui en cours.</p>
-<div class="row"><div><label class="f" for="sDate">Date</label><input type="date" id="sDate" required></div><div><label class="f" for="sDate2">2e date (sondage, facultatif)</label><input type="date" id="sDate2"></div>
+<p class="sub" style="margin:0 0 12px">Crée le prochain créneau. Une seule date : inscriptions directes. Deux ou trois dates (mardi, mercredi, jeudi…) : un sondage, puis tu valides le jour retenu. Il remplace le créneau en cours.</p>
+<div class="row"><div><label class="f" for="sDate">Date</label><input type="date" id="sDate" required></div><div><label class="f" for="sDate2">2e date (sondage)</label><input type="date" id="sDate2"></div><div><label class="f" for="sDate3">3e date (sondage)</label><input type="date" id="sDate3"></div>
 <div><label class="f" for="sStart">Début</label><input type="text" id="sStart" value="18h00" style="max-width:120px"></div>
 <div><label class="f" for="sEnd">Fin</label><input type="text" id="sEnd" value="19h30" style="max-width:120px"></div>
 <div><label class="f" for="sField">Terrain</label><input type="text" id="sField" value="Terrain 4" style="max-width:160px"></div>
@@ -236,7 +236,31 @@ body.ro #status{background:#fff6dc;color:#5a4300;border:1px solid #f0d58a;border
 .potm.gold .lkt svg text{fill:#2c1f02}
 .brands{gap:16px}.prof{position:relative}
 .prof-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-.prof-btn:hover{background:rgba(255,255,255,.2)}.prof-btn .av{width:30px;height:30px}
+.prof-btn:hover{background:rgba(255,255,255,.2)}nav a svg{display:none}nav a .ls{display:none}
+@media(max-width:640px){
+header{padding:12px 0 0}
+.top{flex-wrap:nowrap;gap:10px;align-items:center}
+.logo{width:50px!important;height:50px!important}
+.ttl{gap:4px}.wm{height:20px!important}.fl{max-width:120px}
+.top{position:relative;padding-right:96px}.brands{position:absolute;right:0;top:50%;transform:translateY(-50%);gap:8px!important}.fa{padding:2px!important}.fa span{display:none!important}
+.prof-btn{padding:4px;min-height:40px;border-radius:999px}.prof-btn span:not(.av){display:none}.prof-btn .av{width:32px!important;height:32px!important}
+.fa img{height:34px!important}.fa span{font-size:10px!important}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;gap:0;background:var(--navy);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.25);overflow:visible}
+nav a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:10px;font-size:11px;font-weight:600;text-align:center;color:#aeb9e6;background:none!important}
+nav a svg{display:block;width:22px;height:22px}nav a[hidden]{display:none!important}
+nav a .lf{display:none}nav a .ls{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+nav a[aria-current=page],nav a.on{color:#4dc8b4!important;background:rgba(77,200,180,.12)!important}
+body{padding-bottom:78px}
+main.wrap,.wrap{padding-left:10px!important;padding-right:10px!important}
+.panel{padding:16px!important;border-radius:14px!important}
+.when{font-size:22px!important}.count b{font-size:34px!important}
+.rsvp button{flex:1 1 45%}
+.polls{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pollbtn{padding:10px!important}.pollbtn .pd{font-size:15px!important}
+.sess{gap:12px!important}
+table{font-size:13px}th,td{padding:6px 4px!important}
+.prof-menu{right:-60px}
+}
+.prof-btn .av{width:30px;height:30px}
 .prof-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:6px;min-width:210px;z-index:50;display:flex;flex-direction:column}
 .prof-menu[hidden]{display:none}.prof-menu button{background:none;border:0;text-align:left;padding:10px 12px;border-radius:8px;font:inherit;color:var(--navy);cursor:pointer;min-height:44px}.prof-menu button:hover{background:#eef3fb}
 @media(max-width:560px){.prof-btn span:nth-child(2){max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
@@ -296,7 +320,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 </form>
 <h3 style="margin:28px 0 4px">Matchs</h3>
 <div id="mList"></div>
-<div id="seedBox" hidden style="margin:20px 0"><p class="sub">La base est vide : importe les 16 joueurs de départ avec leurs photos.</p><button type="button" class="primary" id="seedBtn">Importer les joueurs</button></div>
+<div id="seedBox" hidden style="margin:20px 0"><h3 style="margin:0 0 4px">Joueurs</h3><p class="sub" id="seedTxt"></p><button type="button" class="primary" id="seedBtn">Importer les joueurs</button><p class="msg" id="seedMsg" role="status"></p></div>
 <div id="ctBox"></div>
 <h3 style="margin:28px 0 4px">Sauvegarde</h3><p class="sub" style="margin:0 0 8px">Télécharge toutes les données (joueurs, matchs, votes, inscriptions) dans un fichier. À faire une fois par mois.</p><div class="row"><button type="button" id="backupBtn">Télécharger une sauvegarde</button></div><p class="msg" id="backupMsg" role="status"></p>
 <h3 style="margin:28px 0 4px">Ajouter un joueur</h3>
@@ -398,7 +422,7 @@ pt:'<rect width="30" height="20" fill="#ff0000"/><rect width="12" height="20" fi
 ma:'<rect width="30" height="20" fill="#c1272d"/><path d="M15,5.2 L17.8,13.8 L10.5,8.5 H19.5 L12.2,13.8 Z" fill="none" stroke="#006233" stroke-width="1"/>',
 my:'<rect width="30" height="20" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>`<rect y="${i*20/14}" width="30" height="${20/14}" fill="#cc0001"/>`).join('')+'<rect width="15" height="11.43" fill="#010066"/><circle cx="6" cy="5.7" r="3.8" fill="#fc0"/><circle cx="7.1" cy="5.7" r="3.2" fill="#010066"/><path d="M11.2,3.4 L11.8,5 13.4,5 12.1,6 12.6,7.6 11.2,6.6 9.8,7.6 10.3,6 9,5 10.6,5Z" fill="#fc0"/>',
 es:'<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>',
-gp:'<rect width="30" height="10" fill="#d21034"/><rect y="10" width="30" height="10" fill="#007a3d"/><path d="M15,5.4 L16.1,8.6 19.4,8.6 16.7,10.6 17.7,13.8 15,11.8 12.3,13.8 13.3,10.6 10.6,8.6 13.9,8.6Z" fill="#fcd116"/>'};
+gp:'<rect width="30" height="20" fill="#0a8a3a"/><rect y="2.6" width="30" height="14.9" fill="#fff"/><rect y="3.5" width="30" height="13.1" fill="#d8141c"/><path d="M6.40,6.40 7.25,8.83 9.82,8.89 7.78,10.45 8.52,12.91 6.40,11.45 4.28,12.91 5.02,10.45 2.98,8.89 5.55,8.83Z" fill="#f2c94c"/>'};
 const NAT={'nicolas-risco':'ro','risco-jr':'ro',mitun:'ta',kirushan:'ta',theo:'pt',fred:'pt',houssam:'ma',faris:'my',akmal:'my',lukas:'es',laeny:'gp'};
 function flagOf(id){const c=natOf(id);if(c==='ta')return'<img class="fg" src="assets/tamil.png" alt="">';return`<svg class="fg" viewBox="0 0 30 20" aria-hidden="true">${FLAG[c]}</svg>`}
 function lockup(){return`<div class="lk"><img class="cr" src="assets/crest.png" alt=""><div class="lkt"><img src="assets/exalta.png" alt="EXALTA"><svg viewBox="0 0 543 64" aria-label="Five League"><text x="2" y="54" textLength="539" lengthAdjust="spacing" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="62" fill="#fff">FIVE LEAGUE</text></svg></div></div>`}
@@ -531,7 +555,7 @@ const dayName=d=>{const t=fmtDate(d);return t.charAt(0).toUpperCase()+t.slice(1)
 function pollMsg(s,pd){return`SONDAGE FIVE : ${s.dates.map(d=>fmtDate(d)).join(' ou ')} ? (${s.start||'18h00'}${s.end?'–'+s.end:''} · ${s.field||''} · Five Arena Meaux)\n\n${pd.per.map(x=>`${dayName(x.dt)} : ${x.ids.length} dispo`).join('\n')}\n\nCoche tes dispos en un clic ici : ${LINK}`}
 function renderPoll(s,b){const pd=pollData(s),me=$('me').value,mine=me&&pd.by[me]?pd.by[me].d||{}:{},max=Math.max(1,...pd.per.map(x=>x.ids.length));
 b.innerHTML=`<div class="sess"><div>
-<p class="when">${esc(s.dates.map(d=>fmtDate(d).split(' ')[0]).join(' ou ').replace(/^./,c=>c.toUpperCase()))} ?</p><p class="where">Sondage pour le prochain five · ${esc(s.start||'')}${s.end?'–'+esc(s.end):''} · ${esc(s.field||'')} · Five Arena Meaux</p>
+<p class="when">${esc((x=>x.length>1?x.slice(0,-1).join(', ')+' ou '+x[x.length-1]:x[0])(s.dates.map(d=>fmtDate(d).split(' ')[0])).replace(/^./,c=>c.toUpperCase()))} ?</p><p class="where">Sondage pour le prochain five · ${esc(s.start||'')}${s.end?'–'+esc(s.end):''} · ${esc(s.field||'')} · Five Arena Meaux</p>
 ${whoLine()?`<p class="who" style="margin-top:18px">${whoLine()}</p>`:`<label class="f" for="me5" style="margin-top:18px">Je suis</label>
 <select id="me5">${meOptions(me)}</select>`}
 <p class="sub" style="margin:14px 0 6px">Coche tous les jours où tu peux venir :</p>
@@ -540,7 +564,7 @@ ${whoLine()?`<p class="who" style="margin-top:18px">${whoLine()}</p>`:`<label cl
 <h3 style="margin:24px 0 6px">Relance Teams</h3><p class="sub" style="margin:0 0 8px">Copie ce message et colle-le dans le groupe Teams.</p>
 <textarea class="relance" id="relTxt" readonly aria-label="Message de relance">${esc(pollMsg(s,pd))}</textarea>
 <div class="row" style="margin-top:8px"><button type="button" id="relCopy">Copier le message</button></div><p class="msg" id="cMsg" role="status"></p>
-${admin?`<h3 style="margin:24px 0 6px">Choisir le jour</h3><p class="sub" style="margin:0 0 8px">Les joueurs dispo ce jour-là seront inscrits automatiquement.</p><div class="row">${pd.per.map(x=>`<button type="button" class="primary pick" data-d="${esc(x.dt)}">Valider ${esc(fmtDate(x.dt))} (${x.ids.length})</button>`).join('')}</div>`:''}
+${admin?`<h3 style="margin:24px 0 6px">Fermer le sondage et fixer le jour</h3><p class="sub" style="margin:0 0 8px">Le sondage se ferme, la date est fixée, et les joueurs dispo ce jour-là sont inscrits automatiquement. Les autres peuvent ensuite répondre : je viens, je peux pas, supporter.</p><div class="row">${pd.per.map(x=>`<button type="button" class="primary pick" data-d="${esc(x.dt)}">Valider ${esc(fmtDate(x.dt))} (${x.ids.length})</button>`).join('')}</div>`:''}
 </div><div class="lst">${pd.per.map(x=>`<h3>${esc(dayName(x.dt))} (${x.ids.length})</h3>${x.ids.length?`<ul>${x.ids.map(id=>`<li>${av(id)}<span>${esc(pName(id))}</span></li>`).join('')}</ul>`:'<p class="sub">Personne pour l’instant.</p>'}`).join('')}
 ${pd.none.length?`<h3>Pas encore répondu (${pd.none.length})</h3><ul>${pd.none.map(id=>`<li>${av(id)}<span>${esc(pName(id))}</span></li>`).join('')}</ul>`:''}</div></div>`;
 if($('me5'))$('me5').onchange=()=>{$('me').value=$('me5').value;$('me').onchange();renderFive()};
@@ -605,9 +629,8 @@ let best=[];const rec=(i,pick)=>{if(pick.length===h){best.push([cost(pick),[...p
 rec(0,[]);const min=Math.min(...best.map(b=>b[0]));const ok=best.filter(b=>b[0]<=min+.3);const A=ok[Math.floor(Math.random()*ok.length)][1];return[A,ids.filter(id=>!A.includes(id))]}
 function renderTeams(s,inn){const box=$('fTeams');if(!box)return;if(!admin||!s){box.innerHTML='';return}
 const a=answers(s.id),ST=[['','—'],['yes','Vient'],['maybe','Peut-être'],['no','Absent'],['fan','Supporter']];
-const quick=`<h3 style="margin:24px 0 4px">Saisie rapide</h3><p class="sub" style="margin:0 0 10px">Pour ceux qui répondent sur Teams : choisis leur réponse ici.</p><div class="grid">${players.map(p=>{const v=a.by[p.id]?.s||'';return`<div class="tp"><span>${av(p.id)}${esc(p.name)}</span><select data-q="${esc(p.id)}" aria-label="Réponse de ${esc(p.name)}">${ST.map(([k,l])=>`<option value="${k}" ${k===v?'selected':''}>${l}</option>`).join('')}</select></div>`}).join('')}</div>`;
 const ready=inn&&inn.length>=4;
-box.innerHTML=quick+`<h3 style="margin:24px 0 4px">Équipes</h3><p class="sub" style="margin:0 0 10px">Équipes équilibrées d’après le niveau et la forme du moment (victoires, votes MVP), en mélangeant ceux qui ont joué ensemble la dernière fois. Les niveaux ne s’affichent pas.</p>
+box.innerHTML=`<h3 style="margin:24px 0 4px">Équipes</h3><p class="sub" style="margin:0 0 10px">Équipes équilibrées d’après le niveau et la forme du moment (victoires, votes MVP), en mélangeant ceux qui ont joué ensemble la dernière fois. Les niveaux ne s’affichent pas.</p>
 ${teamPick?`<div class="teams"><div><h4>Bleue</h4>${teamPick[0].map(id=>`<p style="margin:4px 0">${av(id)}${esc(pName(id))}</p>`).join('')}</div><div><h4>Rouge</h4>${teamPick[1].map(id=>`<p style="margin:4px 0">${av(id)}${esc(pName(id))}</p>`).join('')}</div></div>`:''}
 <div class="row"><button type="button" id="tMake" ${ready?'':'disabled'}>${teamPick?'Relancer le tirage':'Lancer le tirage des équipes'}</button>${teamPick?'<button type="button" class="primary" id="tSave">Publier ces équipes</button>':''}<button type="button" id="sClose">Fermer les inscriptions</button></div>
 <p class="msg" id="tMsg" role="status">${ready?'':'Il faut au moins 4 inscrits pour faire les équipes.'}</p>`;
@@ -622,7 +645,7 @@ if($('tSave'))$('tSave').onclick=async()=>{try{await publish()}catch(e){$('tMsg'
 $('sClose').onclick=async()=>{const b=$('sClose');if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Confirmer la fermeture';return}try{await db.doc('sessions/'+s.id).update({open:false});teamPick=null}catch(e){}}}
 $('newSess').onsubmit=async e=>{e.preventDefault();const d=$('sDate').value;if(!d)return;const id=d+'-'+Math.random().toString(36).slice(2,6);
 try{for(const o of sessions.filter(x=>x.open!==false))await db.doc('sessions/'+o.id).update({open:false});
-const d2=$('sDate2').value;const poll=!!(d2&&d2!==d);await db.doc('sessions/'+id).set({date:poll&&d2<d?d2:d,start:$('sStart').value.trim(),end:$('sEnd').value.trim(),field:$('sField').value.trim(),places:Math.max(2,parseInt($('sPlaces').value,10)||10),open:true,...(poll?{poll:true,dates:[d,d2].sort()}:{})});teamPick=null;$('sMsg').textContent='Inscriptions ouvertes. Copie la relance et poste-la sur Teams !'}
+const ds=[...new Set([d,$('sDate2').value,$('sDate3').value].filter(Boolean))].sort();const poll=ds.length>1;await db.doc('sessions/'+id).set({date:ds[0],start:$('sStart').value.trim(),end:$('sEnd').value.trim(),field:$('sField').value.trim(),places:Math.max(2,parseInt($('sPlaces').value,10)||10),open:true,...(poll?{poll:true,dates:ds}:{})});teamPick=null;$('sMsg').textContent='Inscriptions ouvertes. Copie la relance et poste-la sur Teams !'}
 catch(err){$('sMsg').textContent='Création impossible.'}};
 
 
@@ -758,7 +781,7 @@ const btn=$('profBtn'),menu=$('profMenu');btn.onclick=e=>{e.stopPropagation();me
 menu.querySelectorAll('[data-pm]').forEach(x=>x.onclick=async()=>{menu.hidden=true;const a=x.dataset.pm;if(a==='see')openFiche(me);else if(a==='edit')ficheForm();else if(a==='orga')location.hash='orga';else if(a==='out'){try{await firebase.auth().signOut()}catch(e){}}})}
 document.addEventListener('click',()=>{const m=$('profMenu');if(m&&!m.hidden){m.hidden=true;const b=$('profBtn');if(b)b.setAttribute('aria-expanded','false')}});
 
-function renderSeed(){const b=$('seedBox');if(!b)return;b.hidden=!(admin&&players.length===0)}
+function renderSeed(){const b=$('seedBox');if(!b)return;b.hidden=!admin;const t=$('seedTxt');if(t)t.textContent=players.length?players.length+' joueurs dans la base. Tu peux relancer l’import pour remettre les photos et les noms de départ.':'La base est vide : importe les 16 joueurs de départ avec leurs photos.'}
 function renderAuth(){try{renderProf()}catch(e){}const u=firebase.auth().currentUser;$('authInfo').textContent=admin?'Connecté en organisateur ('+u.email+')':(u&&u.email?'Connecté avec '+u.email:'');$('loginBtn').hidden=!!(u&&u.email);$('ficheBtn').hidden=!(u&&u.email);$('logoutBtn').hidden=!(u&&u.email)}
 (function(){
 if(!window.firebase||!window.FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||/COLLE/.test(FIREBASE_CONFIG.apiKey)){status('Configuration Firebase manquante : remplis le fichier firebase-config.js (voir le tuto).');return}
@@ -772,7 +795,7 @@ $('loginBtn').onclick=async()=>{await googleLogin()};$('loginBtn').dataset.x=1;c
 try{await auth.signInWithPopup(pr)}catch(e){const c=e.code||'';if(/popup-blocked|popup-closed-by-user|cancelled-popup|operation-not-supported|web-storage/.test(c)){try{await auth.signInWithRedirect(pr);return}catch(e2){$('authInfo').textContent='Erreur de connexion : '+(e2.code||e2.message)}}
 else $('authInfo').textContent='Erreur de connexion : '+(c||e.message)+(c==='auth/unauthorized-domain'?' (ajoute exalta-five-league.github.io dans Firebase > Authentication > Paramètres > Domaines autorisés)':c==='auth/operation-not-allowed'?' (active Google dans Firebase > Authentication > Méthode de connexion)':'')}};
 $('ficheBtn').onclick=()=>ficheForm();$('logoutBtn').onclick=async()=>{try{await auth.signOut()}catch(e){}};
-$('seedBtn').onclick=async()=>{for(const [id,name] of SEED){try{await db.doc('players/'+id).set({name,photo:'photos/'+id+'.png'})}catch(e){}}};
+$('seedBtn').onclick=async()=>{const m=$('seedMsg');m.textContent='Import en cours…';let ok=0,err='';for(const [id,name] of SEED){try{await db.doc('players/'+id).set({name,photo:'photos/'+id+'.png'});ok++}catch(e){err=e.code||e.message}}m.textContent=err?(ok+' importés. Erreur : '+err+(err==='permission-denied'?' (vérifie les règles Firestore et que tu es connecté avec nrisco95@gmail.com)':'')):'16 joueurs importés !'};
 $('backupBtn').onclick=async()=>{const out={date:new Date().toISOString()};for(const c of ['players','matches','sessions','votes','rsvp']){const s=await fsRef.collection(c).get();out[c]=s.docs.map(d=>({id:d.id,...d.data()}))}
 const d=new Date(),n='sauvegarde-five-league-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';await DL.save({filename:n,data:JSON.stringify(out,null,1)});$('backupMsg').textContent='Sauvegarde téléchargée.'};
 })();}
