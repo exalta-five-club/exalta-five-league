@@ -2,11 +2,17 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Remplace l'adresse ci-dessous par TON adresse Gmail (la même que dans firebase-config.js)
+    // Adresse de l'organisateur (la même que dans firebase-config.js)
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email == "ton.adresse@gmail.com"
+        && request.auth.token.email == "nrisco95@gmail.com"
         && request.auth.token.email_verified == true;
+    }
+
+    // Connecté avec un vrai compte Google (pas d'invité anonyme)
+    function isGoogle() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == "google.com";
     }
 
     // Tout le monde peut lire, seul l'organisateur modifie
@@ -14,14 +20,14 @@ service cloud.firestore {
     match /matches/{id}  { allow read: if true; allow write: if isAdmin(); }
     match /sessions/{id} { allow read: if true; allow write: if isAdmin(); }
 
-    // Chacun ne modifie que son propre vote / sa propre réponse (l'organisateur peut tout corriger)
+    // Chacun ne modifie que sa propre réponse / son propre vote, avec son compte Google
     match /votes/{uid} {
       allow read: if true;
-      allow write: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow write: if (isGoogle() && request.auth.uid == uid) || isAdmin();
     }
     match /rsvp/{uid} {
       allow read: if true;
-      allow write: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow write: if (isGoogle() && request.auth.uid == uid) || isAdmin();
     }
   }
 }
