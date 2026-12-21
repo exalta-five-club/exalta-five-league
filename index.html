@@ -287,7 +287,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 <section data-view="mois">
 <div class="panel">
 <h2>Joueur du mois</h2>
-<p class="sub">Classement du mois (victoires, nuls, défaites) et joueur du mois élu par les votes MVP.</p>
+<p class="sub">Classement : victoire 3 pts, nul 1 pt, défaite 0, +1 pt bonus pour chaque MVP. Joueur du mois élu par les votes MVP.</p>
 <label class="f" for="moSel">Mois</label>
 <select id="moSel"></select>
 <div id="moBody" style="margin-top:18px"></div>
@@ -360,7 +360,7 @@ function stats(ms){const r={};const g=id=>r[id]||(r[id]={id,j:0,w:0,d:0,l:0,pts:
 for(const m of ms){const A=m.teamA||[],B=m.teamB||[],all=m.present||[...A,...B];all.forEach(id=>g(id).j++);
 if(m.result==='A'||m.result==='B'){const win=m.result==='A'?A:B,lose=m.result==='A'?B:A;win.forEach(id=>{g(id).w++;g(id).pts+=3});lose.forEach(id=>g(id).l++)}
 else if(m.result==='N'){[...A,...B].forEach(id=>{g(id).d++;g(id).pts+=1})}
-const t=tally(m.id);t.forEach(x=>g(x.id).votes+=x.pts);if(t[0]&&!m.open)g(t[0].id).mvp++}
+const t=tally(m.id);t.forEach(x=>g(x.id).votes+=x.pts);if(t[0]&&!m.open){g(t[0].id).mvp++;g(t[0].id).pts++}}
 return Object.values(r)}
 const nA=m=>m.nameA||'Équipe 1',nB=m=>m.nameB||'Équipe 2';
 const scoreLine=m=>{if(!m.result)return'Résultat pas encore saisi';const sc=(m.scoreA!=null&&m.scoreB!=null)?` ${m.scoreA} – ${m.scoreB} `:' contre ';return esc(nA(m))+sc+esc(nB(m))+(m.result==='N'?' · match nul':' · victoire '+esc(m.result==='A'?nA(m):nB(m)))};
@@ -505,7 +505,7 @@ const k=sel.value,b=$('moBody');if(!k){b.innerHTML='<p class="empty">Pas encore 
 const ms=k==='all'?matches:matches.filter(m=>monthKey(m.date)===k);const rows=stats(ms);
 if(!rows.length){b.innerHTML='<p class="empty">Pas encore de match sur cette période.</p>';return}
 const byV=[...rows].sort((a,b)=>b.votes-a.votes||b.mvp-a.mvp||b.pts-a.pts),best=byV[0];
-const table=[...rows].sort((a,b)=>b.pts-a.pts||b.w-a.w||b.votes-a.votes);const anyOpen=ms.some(m=>m.open),lbl=k==='all'?'LA SAISON':monthName(k).toUpperCase();
+const table=[...rows].sort((a,b)=>b.pts-a.pts||b.votes-a.votes||b.w-a.w);const anyOpen=ms.some(m=>m.open),lbl=k==='all'?'LA SAISON':monthName(k).toUpperCase();
 b.innerHTML=`<div class="two"><div>${best.votes?'<div class="pc">'+potmCard(best,k)+'</div><p class="prt" hidden><button type="button" class="dl" data-k="potm" data-f="png">Télécharger l’image</button><button type="button" class="dl" data-k="potm" data-f="pdf">PDF à imprimer</button></p><p class="dlmsg" role="status"></p>':'<p class="empty">Pas encore de votes MVP sur cette période.</p>'}${anyOpen&&best.votes?'<p style="text-align:center;margin-top:12px"><span class="prov">Provisoire, un vote est encore ouvert</span></p>':''}</div>
 <div><h3 style="margin:0 0 6px">Classement</h3><div class="scroll"><table><thead><tr><th>#</th><th>Joueur</th><th style="text-align:right" title="Matchs joués">J</th><th style="text-align:right" title="Gagnés">G</th><th style="text-align:right" title="Nuls">N</th><th style="text-align:right" title="Perdus">P</th><th style="text-align:right">Pts</th><th style="text-align:right" title="Points de vote MVP">Votes</th><th style="text-align:right">MVP</th></tr></thead><tbody>${table.map((r,i)=>`<tr><td>${i+1}</td><td><button type="button" class="plink" data-fiche="${esc(r.id)}">${av(r.id)}${esc(pName(r.id))}</button></td><td class="n">${r.j}</td><td class="n">${r.w}</td><td class="n">${r.d}</td><td class="n">${r.l}</td><td class="n" style="color:var(--tealtxt)">${r.pts}</td><td class="n">${r.votes}</td><td class="n">${r.mvp}</td></tr>`).join('')}</tbody></table></div>
 <p class="sub" style="margin-top:10px;font-size:14px">${ms.length} match(s). Pts : 3 la victoire, 1 le nul, 0 la défaite. Le joueur du mois est celui qui a le plus de points de vote MVP.</p></div></div>`;}
