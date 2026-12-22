@@ -24,6 +24,43 @@ button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== version telephone / appli ===== */
+html{background:#101b52;-webkit-text-size-adjust:100%}
+@media(max-width:640px){
+body{min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:50;background-color:#101b52;padding:calc(8px + env(safe-area-inset-top)) 0 10px;box-shadow:0 4px 16px rgba(6,11,44,.18)}
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
+.logo,.efl{filter:none!important}
+.prof-btn{width:42px;height:42px;min-height:0;padding:0;gap:0;justify-content:center;font-size:0}
+.prof-btn .av{margin:0!important}
+.prof-menu{right:-44px!important;top:calc(100% + 12px);min-width:230px;border-radius:16px;padding:8px}
+.prof-menu>*{min-height:48px;font-size:16px}
+header nav{padding:5px 6px 5px;padding-bottom:max(5px,calc(env(safe-area-inset-bottom) - 12px));background-color:#101b52}.calm:empty{display:none}
+nav a{border-radius:14px;padding:7px 2px}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main{padding:12px 0 24px!important}
+.panel{padding:18px 16px!important;border-radius:20px!important;border-color:transparent!important;box-shadow:0 2px 14px rgba(16,27,82,.07)}
+.panel h2{font-size:24px;line-height:1.2;margin-top:0}
+.sub{font-size:15px;line-height:1.45}
+.when{font-size:21px!important;line-height:1.25}
+.cal+.who,.cal+div[style]{height:2px!important}.rsvp{gap:8px!important}.rsvp button{min-height:50px;padding:0 6px!important;font-size:15px;border-radius:14px}
+.pollbtn{border-radius:16px!important;min-height:118px}
+.cal{gap:8px;margin:16px 0 4px}.calb{flex:1 1 auto;min-height:48px;border-radius:14px}.calg{flex:1 1 100%;min-height:40px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.res .btn.sm{display:flex;width:100%;align-items:center;justify-content:center;margin:10px 0 0!important;min-height:46px;border-radius:14px}
+button,select,.btn{touch-action:manipulation}button:active,nav a:active,.pick:active{transform:scale(.97)}
+input,select,textarea{font-size:16px!important}
+footer.wrap #ficheBtn,footer.wrap #logoutBtn,footer.wrap #authInfo.ok{display:none!important}
+footer.wrap{padding-bottom:12px!important}
+/* fenetres qui montent du bas */
+.lp{align-items:flex-end!important;padding:0!important}
+.lp .lp-in,.lp .lp-in.pst-in{box-sizing:border-box;width:100%!important;max-width:none!important;border-radius:24px 24px 0 0!important;max-height:calc(100vh - 24px - env(safe-area-inset-top))!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top))!important;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(20px + env(safe-area-inset-bottom))!important;animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
+.fc-x{min-width:44px;min-height:44px;right:8px!important;top:8px!important}
+.pst-in .btn,.lp .lp-btn{min-height:50px;border-radius:14px}
+}
+@keyframes sheet{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.lp .lp-in{animation:none!important}}
+.rel{margin:22px 0 0;border:1px solid var(--line);border-radius:14px;padding:0 14px}.rel summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}.rel summary::-webkit-details-marker{display:none}.rel summary::after{content:'▾';margin-left:auto}.rel[open] summary::after{content:'▴'}.rel[open]{padding-bottom:14px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -275,7 +312,7 @@ body.ro #status{background:#fff6dc;color:#5a4300;border:1px solid #f0d58a;border
 .prof-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .prof-btn:hover{background:rgba(255,255,255,.2)}nav a svg{display:none}nav a .ls{display:none}
 @media(max-width:640px){
-header{padding:calc(12px + env(safe-area-inset-top)) 0 0}
+header{padding:calc(12px + env(safe-area-inset-top)) 0 12px}
 .top{flex-wrap:nowrap;gap:10px;align-items:center}
 .logo{width:50px!important;height:50px!important}
 .ttl{gap:4px}.wm{height:20px!important}.fl{max-width:120px}
@@ -388,7 +425,7 @@ const tabs=['five','voter','mvp','mois','orga'];
 function route(){let h=location.hash.slice(1);if(!tabs.includes(h)||(h==='orga'&&!admin))h='five';
 document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===h));
 document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.tab===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 
 /* tallies */
 function tally(mid){const pts={},n={};for(const v of votes){const p=v.m&&v.m[mid];if(!Array.isArray(p))continue;p.forEach((id,i)=>{pts[id]=(pts[id]||0)+(3-i);n[id]=(n[id]||0)+1})}
@@ -408,9 +445,9 @@ const openMatch=()=>matches.filter(m=>m.open).sort((a,b)=>b.date.localeCompare(a
 let changing=false;
 function claimed(){const c=claimedP();for(const d of [...votes,...rsvps]){if(!d.as||d.id===uid||/^(orga|demo)-/.test(d.id))continue;c[d.as]=true}return c}
 function meOptions(cur){const c=claimed();return'<option value="">— Choisis ton nom —</option>'+players.map(p=>`<option value="${esc(p.id)}" ${p.id===cur?'selected':''} ${c[p.id]&&p.id!==cur?'disabled':''}>${esc(p.name)}${c[p.id]&&p.id!==cur?' (déjà pris)':''}</option>`).join('')}
-function whoLine(){const me=$('me').value;return me&&!changing?`Tu es <b>${esc(pName(me))}</b> <button type="button" class="link whochg">Pas toi ?</button>`:''}
+function whoLine(){const me=$('me').value;return me&&!changing?'1':''}
 function renderMe(){const sel=$('me'),cur=sel.value||myDoc?.as||myRsvp?.as||'';sel.innerHTML=meOptions(cur);sel.value=cur||'';
-const w=whoLine();$('who1').innerHTML=w;$('who1').hidden=!w;$('pick1').hidden=!!w}
+const w=whoLine();$('who1').innerHTML='';$('who1').hidden=true;$('pick1').hidden=!!w}
 document.addEventListener('click',e=>{if(e.target.closest('.whochg')){changing=true;renderMe();renderFive()}});
 function renderVoter(){const m=openMatch(),b=$('vBody');
 if(!m){$('vTitle').textContent='Vote MVP';b.innerHTML='<p class="empty">Aucun vote ouvert pour l’instant. L’organisateur ouvre le vote après le match.</p>';return}
@@ -654,14 +691,14 @@ function pollMsg(s,pd){return`SONDAGE FIVE : ${s.dates.map(d=>fmtDate(d)).join('
 function renderPoll(s,b){const pd=pollData(s),me=$('me').value,mine=me&&pd.by[me]?pd.by[me].d||{}:{},max=Math.max(1,...pd.per.map(x=>x.ids.length));
 b.innerHTML=`<div class="sess"><div>
 <p class="when"><span class="jtag">${esc(sessJ(s))}</span>${esc((x=>x.length>1?x.slice(0,-1).join(', ')+' ou '+x[x.length-1]:x[0])(s.dates.map(d=>fmtDate(d).split(' ')[0])).replace(/^./,c=>c.toUpperCase()))} ?</p><p class="where">Sondage pour le prochain five · ${esc(s.start||'')}${s.end?'–'+esc(s.end):''} · ${esc(s.field||'')} · Five Arena Meaux</p>
-${whoLine()?`<p class="who" style="margin-top:18px">${whoLine()}</p>`:`<label class="f" for="me5" style="margin-top:18px">Je suis</label>
+${whoLine()?'<div style="height:14px"></div>':`<label class="f" for="me5" style="margin-top:18px">Je suis</label>
 <select id="me5">${meOptions(me)}</select>`}
 <p class="sub" style="margin:14px 0 6px">Coche tous les jours où tu peux venir :</p>
 <div class="polls">${pd.per.map(x=>`<button type="button" class="pollbtn" data-d="${esc(x.dt)}" aria-pressed="${!!mine[x.dt]}" ${me?'':'disabled'}><span class="pd">${esc(dayName(x.dt))}</span><span class="pc">${x.ids.length} dispo${x.ids.length>1?'s':''}</span><span class="pbar"><i style="width:${x.ids.length/max*100}%"></i></span><span class="pk">${mine[x.dt]?'Je suis dispo ✓':'Pas coché'}</span></button>`).join('')}</div>
 <p class="msg" id="pMsg" role="status"></p>
-<h3 style="margin:24px 0 6px">Relance Teams</h3><p class="sub" style="margin:0 0 8px">Copie ce message et colle-le dans le groupe Teams.</p>
+<details class="rel" ${window._rel?'open':''} ontoggle="window._rel=this.open"><summary>Message de relance Teams</summary><p class="sub" style="margin:0 0 8px">Copie ce message et colle-le dans le groupe Teams.</p>
 <textarea class="relance" id="relTxt" readonly aria-label="Message de relance">${esc(pollMsg(s,pd))}</textarea>
-<div class="row" style="margin-top:8px"><button type="button" id="relCopy">Copier le message</button></div><p class="msg" id="cMsg" role="status"></p>
+<div class="row" style="margin-top:8px"><button type="button" id="relCopy">Copier le message</button></div><p class="msg" id="cMsg" role="status"></p></details>
 ${admin?`<h3 style="margin:24px 0 6px">Fermer le sondage et fixer le jour</h3><p class="sub" style="margin:0 0 8px">Le sondage se ferme, la date est fixée, et les joueurs dispo ce jour-là sont inscrits automatiquement. Les autres peuvent ensuite répondre : je viens, je peux pas, supporter.</p><div class="row">${pd.per.map(x=>`<button type="button" class="primary pick" data-d="${esc(x.dt)}">Valider ${esc(fmtDate(x.dt))} (${x.ids.length})</button>`).join('')}</div>`:''}
 </div><div class="lst">${pd.per.map(x=>`<h3>${esc(dayName(x.dt))} (${x.ids.length})</h3>${x.ids.length?`<ul>${x.ids.map(id=>`<li><button type="button" class="plink" data-fiche="${esc(id)}">${av(id)}<span>${esc(pName(id))}</span></button></li>`).join('')}</ul>`:'<p class="sub">Personne pour l’instant.</p>'}`).join('')}
 ${pd.none.length?`<h3>Pas encore répondu (${pd.none.length})</h3><ul>${pd.none.map(id=>`<li><button type="button" class="plink" data-fiche="${esc(id)}">${av(id)}<span>${esc(pName(id))}</span></button></li>`).join('')}</ul>`:''}</div></div>`;
@@ -682,16 +719,16 @@ b.innerHTML=`<div class="sess"><div>
 <p class="when"><span class="jtag">${esc(sessJ(s))}</span>${esc(sessTitle(s))}</p><p class="where">${esc(s.field||'')} · Five Arena Meaux, 5 place de Beauval, Meaux</p>
 <div class="count"><b>${inn.length}${inn.length<n?'/'+n:''}</b><span>${inn.length<n?'il manque '+(n-inn.length)+' joueur'+(n-inn.length>1?'s':''):subs?'inscrits · '+n+' + '+subs+' remplaçant'+(subs>1?'s':''):'Complet'}</span></div>
 <div class="meter" aria-hidden="true"><i style="width:${Math.min(100,inn.length/n*100)}%"></i></div>${calBlock(s)}${teamsBlock(s)}
-${whoLine()?`<p class="who" style="margin-top:18px">${whoLine()}</p>`:`<label class="f" for="me5" style="margin-top:18px">Je suis</label>
+${whoLine()?'<div style="height:14px"></div>':`<label class="f" for="me5" style="margin-top:18px">Je suis</label>
 <select id="me5">${meOptions(me)}</select>`}
 <div class="rsvp" role="group" aria-label="Ta réponse"><button type="button" data-s="yes" aria-pressed="${mine==='yes'}" ${me?'':'disabled'}>Je viens</button><button type="button" data-s="maybe" aria-pressed="${mine==='maybe'}" ${me?'':'disabled'}>Peut-être</button><button type="button" data-s="fan" aria-pressed="${mine==='fan'}" ${me?'':'disabled'}>Je viens supporter</button><button type="button" class="no" data-s="no" aria-pressed="${mine==='no'}" ${me?'':'disabled'}>Je peux pas</button></div>
 <details style="margin-top:14px"><summary>Pas dans la liste ? Viens supporter</summary><form id="fanForm" class="row" style="margin-top:8px"><input type="text" id="fanName" placeholder="Ton prénom" aria-label="Ton prénom" maxlength="40" value="${esc(myRsvp?.fans?.[s.id]||'')}"><button type="submit">Je viens supporter</button>${myRsvp?.fans?.[s.id]?'<button type="button" id="fanDel">Je ne viens plus</button>':''}</form></details>
 <p class="msg" id="rMsg" role="status">${mine==='fan'?'Merci de venir supporter !':mine==='yes'?'Tu es inscrit, à '+fmtDate(s.date).split(' ')[0]+' !':''}</p>
-<h3 style="margin:24px 0 6px">Relance Teams</h3>
+<details class="rel" ${window._rel?'open':''} ontoggle="window._rel=this.open"><summary>Message de relance Teams</summary>
 <p class="sub" style="margin:0 0 8px">Copie ce message et colle-le dans le groupe Teams.</p>
 <textarea class="relance" id="relTxt" readonly aria-label="Message de relance">${esc(relance(s,a))}</textarea>
 <div class="row" style="margin-top:8px"><button type="button" id="relCopy">Copier le message</button><a href="https://five-arena.fr/reservation.html" target="_blank" rel="noopener noreferrer">Réserver le terrain ↗</a></div>
-<p class="msg" id="cMsg" role="status"></p>
+<p class="msg" id="cMsg" role="status"></p></details>
 </div><div class="lst">
 <h3>Inscrits (${inn.length}${subs?' · dont '+subs+' remplaçant'+(subs>1?'s':''):''})</h3>${inn.length?`<ol>${inn.map(id=>li(id)).join('')}</ol>`:'<p class="sub">Personne pour l’instant.</p>'}
 ${wait.length?`<h3>Liste d’attente (${wait.length})</h3><ol>${wait.map((id,i)=>li(id,`<span class="wait">n°${i+1}</span>`)).join('')}</ol>`:''}
@@ -881,8 +918,8 @@ function markT(k){try{localStorage.setItem('efl-n-'+k,'1')}catch(e){}}
 const toastOn={};let toastTimer=null;
 function queueToasts(){clearTimeout(toastTimer);toastTimer=setTimeout(toasts,1200)}
 function toasts(){if(!players.length||document.querySelector('.rv,.lp'))return queueToasts();const me=($('me')||{}).value,ro=(typeof canW!=='undefined'&&!canW)||!uid,L=[];
-const m=openMatch();if(m&&me&&!ro){const v=votes.find(x=>x.id===uid);if(!(v&&v.m&&(v.m[m.id]||[]).length))L.push(['vote-'+m.id,'⭐','Vote MVP ouvert','Le vote '+(jLabel(m)?'de la '+jLabel(m)+' ':'')+'est ouvert, donne ton top 3.','Aller voter','voter'])}
-const s=curSess();if(s&&s.open&&!ro){const r=rsvps.find(x=>x.id===uid),a=r&&r.r&&r.r[s.id];
+const m=openMatch();if(m&&me&&!ro){const v=myDoc||votes.find(x=>x.id===uid);if(!(v&&v.m&&(v.m[m.id]||[]).length))L.push(['vote-'+m.id,'⭐','Vote MVP ouvert','Le vote '+(jLabel(m)?'de la '+jLabel(m)+' ':'')+'est ouvert, donne ton top 3.','Aller voter','voter'])}
+const s=curSess();if(s&&s.open&&!ro){const r=myRsvp||rsvps.find(x=>x.id===uid)||rsvps.find(x=>me&&x.as===me),a=r&&r.r&&r.r[s.id];
 if(s.poll){if(!(a&&a.d&&Object.values(a.d).some(Boolean)))L.push(['poll-'+s.id,'📅','Sondage ouvert','Quel jour pour le prochain five\u00a0?','Répondre','five'])}
 else if(!(a&&a.s))L.push(['insc-'+s.id+'-'+s.date,'⚽','Inscriptions ouvertes',sessJ(s)+' · '+fmtDate(s.date)+'. Tu viens\u00a0?','Répondre','five'])}
 const last=matches.filter(x=>!x.open&&x.date).sort((a,b)=>b.date.localeCompare(a.date))[0];if(last){const t=tally(last.id);if(t[0])L.push(['mvp-'+last.id,'🏆','Carte MVP dispo','MVP '+(jLabel(last)?'de la '+jLabel(last)+' ':'')+': '+pName(t[0].id)+'.','Voir la carte','mvp'])}
