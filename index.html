@@ -50,7 +50,7 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
 <div class="wrap">
 <div class="top">
 
-<img class="efl" src="assets/efl-dark.png" alt="EXALTA Five League"><div><h1 class="ttl"><span class="vh">EXALTA Five League</span><img src="assets/exalta.png" alt="" class="wm"><svg class="fl" viewBox="0 0 543 64" aria-hidden="true"><text x="2" y="54" textLength="539" lengthAdjust="spacing" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="62" fill="#fff">FIVE LEAGUE</text></svg></h1></div>
+<img class="efl" onerror="this.style.visibility='hidden'" src="assets/efl-dark.png" alt="EXALTA Five League"><div><h1 class="ttl"><span class="vh">EXALTA Five League</span><img src="assets/exalta.png" alt="" class="wm"><svg class="fl" viewBox="0 0 543 64" aria-hidden="true"><text x="2" y="54" textLength="539" lengthAdjust="spacing" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="62" fill="#fff">FIVE LEAGUE</text></svg></h1></div>
 <div class="brands"><div class="prof" id="prof"></div><a class="fa" href="https://five-arena.fr/reservation.html" target="_blank" rel="noopener noreferrer" aria-label="Réserver un terrain sur le site de Five Arena Meaux (nouvel onglet)"><img src="assets/five-arena.png" alt=""><span>Réserver ↗</span></a></div>
 </div>
 <nav aria-label="Sections">
@@ -229,6 +229,11 @@ body.ro #status{background:#fff6dc;color:#5a4300;border:1px solid #f0d58a;border
 .pst-in{max-width:900px;width:min(900px,94vw)}.pst-b{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.tblk-a{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn.sm{padding:6px 14px;min-height:38px;font-size:14px;font-weight:700;background:#101b52;color:#fff;border-color:#101b52}#pstPng{background:#101b52;color:#fff;border-color:#101b52;font-weight:700}
 .pwrap{position:relative;width:100%;max-width:340px;margin:0 auto}.pwrap>.psb{position:absolute;left:-5%;top:50%;z-index:3}.pwrap>.psb svg{display:block;width:clamp(40px,15%,54px);height:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
 .jtag{display:inline-block;background:#4dc8b4;color:#101b52;border-radius:8px;padding:2px 10px;margin-right:10px;font-size:.62em;font-weight:800;vertical-align:middle;letter-spacing:.5px}.jtag.sm{font-size:.75em;margin:0 0 0 6px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:10px;width:min(340px,calc(100vw - 32px))}
+.toast{background:#101b52;color:#fff;border:1px solid #4dc8b4;border-radius:14px;padding:12px 12px 12px 14px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 12px 30px rgba(6,11,44,.35);animation:tin .35s ease}
+.toast.out{opacity:0;transform:translateX(24px);transition:.25s}.toast .ti{font-size:24px;line-height:1}.toast b{display:block;font-size:15px}.toast p{margin:2px 0 8px;font-size:14px;color:#cfd6ff;line-height:1.35}
+.toast .go{background:#4dc8b4;color:#101b52;border:0;font-weight:700;border-radius:8px;min-height:36px;padding:0 14px}.toast .x{background:none;border:0;color:#aeb9e6;min-height:36px;min-width:36px;padding:0;margin-left:auto;flex:none}
+@keyframes tin{from{transform:translateX(30px);opacity:0}}@media(prefers-reduced-motion:reduce){.toast{animation:none}}@media(max-width:640px){#toasts{bottom:88px;right:10px;width:calc(100vw - 20px)}}
 .potm .trio{margin-top:auto;margin-bottom:14%;display:flex;align-items:center;gap:clamp(14px,7cqw,22px)}
 .potm .trio .fg{width:clamp(26px,10cqw,34px);height:auto;aspect-ratio:3/2;margin:0}
 .potm .trio .lgi,.potm .trio .cr{width:clamp(28px,11cqw,38px);height:clamp(28px,11cqw,38px);object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
@@ -843,7 +848,26 @@ T(finish,t0+order.length*550+400);
 ov.querySelector('.rv-skip').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-replay]');if(!b)return;const m=matches.find(x=>x.id===b.dataset.replay);if(m&&!revealing)reveal(m)});
 
-function renderAll(){renderMe();renderFive();renderVoter();renderMvp();renderMois();renderOrga();if(players.length)checkReveal()}
+/* MINI NOTIFS */
+function seenT(k){try{return localStorage.getItem('efl-n-'+k)==='1'}catch(e){return false}}
+function markT(k){try{localStorage.setItem('efl-n-'+k,'1')}catch(e){}}
+const toastOn={};let toastTimer=null;
+function queueToasts(){clearTimeout(toastTimer);toastTimer=setTimeout(toasts,1200)}
+function toasts(){if(!players.length||document.querySelector('.rv'))return;const me=($('me')||{}).value,ro=(typeof canW!=='undefined'&&!canW)||!uid,L=[];
+const m=openMatch();if(m&&me&&!ro){const v=votes.find(x=>x.id===uid);if(!(v&&v.m&&(v.m[m.id]||[]).length))L.push(['vote-'+m.id,'⭐','Vote MVP ouvert','Le vote '+(jLabel(m)?'de la '+jLabel(m)+' ':'')+'est ouvert, donne ton top 3.','Aller voter','voter'])}
+const s=curSess();if(s&&s.open&&!ro){const r=rsvps.find(x=>x.id===uid),a=r&&r.r&&r.r[s.id];
+if(s.poll){if(!(a&&a.d&&Object.values(a.d).some(Boolean)))L.push(['poll-'+s.id,'📅','Sondage ouvert','Quel jour pour le prochain five\u00a0?','Répondre','five'])}
+else if(!(a&&a.s))L.push(['insc-'+s.id+'-'+s.date,'⚽','Inscriptions ouvertes',sessJ(s)+' · '+fmtDate(s.date)+'. Tu viens\u00a0?','Répondre','five'])}
+const last=matches.filter(x=>!x.open&&x.date).sort((a,b)=>b.date.localeCompare(a.date))[0];if(last){const t=tally(last.id);if(t[0])L.push(['mvp-'+last.id,'🏆','Carte MVP dispo','MVP '+(jLabel(last)?'de la '+jLabel(last)+' ':'')+': '+pName(t[0].id)+'.','Voir la carte','mvp'])}
+const n=nSeasons(),pl=seasonPlayed(n);if(pl.length>=CROI_MIN){const R=stats(pl).filter(r=>r.l>0).sort((a,b)=>b.l-a.l||a.w-b.w||b.j-a.j)[0];if(R)L.push(['croi-'+n+'-'+R.id+'-'+pl.length,'🥐','Roi des croissants dispo',pName(R.id)+' ramène les croissants !','Voir','mois'])}
+let box=$('toasts');if(!box){box=document.createElement('div');box.id='toasts';box.setAttribute('role','region');box.setAttribute('aria-label','Notifications');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
+L.filter(t=>!seenT(t[0])&&!toastOn[t[0]]).slice(0,3-box.children.length).forEach(([k,ic,ti,tx,bt,tab],i)=>{toastOn[k]=1;const el=document.createElement('div');el.className='toast';
+el.innerHTML=`<span class="ti" aria-hidden="true">${ic}</span><div><b>${esc(ti)}</b><p>${esc(tx)}</p><button type="button" class="go">${esc(bt)}</button></div><button type="button" class="x" aria-label="Fermer la notification">✕</button>`;
+const bye=()=>{el.classList.add('out');setTimeout(()=>el.remove(),250)};
+el.querySelector('.x').onclick=()=>{markT(k);bye()};
+el.querySelector('.go').onclick=()=>{markT(k);bye();const a=document.querySelector(`nav a[data-tab="${tab}"]`);if(a)a.click();else location.hash='#'+tab;window.scrollTo({top:0,behavior:'smooth'})};
+setTimeout(()=>{box.appendChild(el)},i*350);setTimeout(()=>{if(el.isConnected)bye()},14000+i*350)})}
+function renderAll(){renderMe();renderFive();renderVoter();renderMvp();renderMois();renderOrga();if(players.length)checkReveal();queueToasts()}
 route();renderAll();
 
 /* FIREBASE */
