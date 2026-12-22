@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EXALTA Five League</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Mr+Dafoe&family=Anton&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:light-dark(#f3f6fb,#0b1240);--card:light-dark(#ffffff,#141d55);--ink:light-dark(#101b52,#eef2ff);--soft:light-dark(#4a5585,#aeb8e6);--line:light-dark(#d9e0f0,#26307a);--teal:#2fb8a1;--tealtxt:light-dark(#0c7f6d,#4dc8b4);--navy:#101b52;--gold:#e8b64a}
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -26,7 +26,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <style>
 header{background:var(--navy);color:#fff;padding:28px 0 0}
 header .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{width:112px;height:112px;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
+.logo{width:112px;height:112px;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}.efl{width:84px;height:84px;flex:none;margin-left:0;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}@media(max-width:900px){.efl{width:56px;height:56px}}@media(max-width:640px){.efl{width:38px!important;height:38px!important;margin-left:-4px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ttl{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:fit-content}
 .wm{height:clamp(30px,6vw,44px);width:auto;max-width:none;display:block;align-self:flex-start;object-fit:contain}
@@ -49,8 +49,8 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
 <header>
 <div class="wrap">
 <div class="top">
-<svg class="logo" viewBox="0 0 512 512" aria-hidden="true"> <defs> <radialGradient id="em-bg" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#24348a"/><stop offset=".65" stop-color="#101b52"/><stop offset="1" stop-color="#070d33"/></radialGradient> <linearGradient id="em-sil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#b9c3e6"/><stop offset=".55" stop-color="#f4f6ff"/><stop offset=".8" stop-color="#8e99c4"/><stop offset="1" stop-color="#e9edff"/></linearGradient> <radialGradient id="em-fade" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient> <mask id="em-bm"><circle cx="256" cy="256" r="170" fill="url(#em-fade)"/></mask> <clipPath id="em-bc"><circle cx="256" cy="256" r="170"/></clipPath> <path id="em-top" d="M58,256 A198,198 0 0 1 454,256"/> <path id="em-bot" d="M26,256 A230,230 0 0 0 486,256"/> <path id="em-st" d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z"/> </defs> <circle cx="256" cy="256" r="252" fill="url(#em-sil)"/> <circle cx="256" cy="256" r="243" fill="#0a1240"/> <circle cx="256" cy="256" r="184" fill="url(#em-sil)"/> <circle cx="256" cy="256" r="178" fill="#4dc8b4"/> <circle cx="256" cy="256" r="172" fill="url(#em-bg)"/> <g mask="url(#em-bm)" opacity=".32"><g clip-path="url(#em-bc)" stroke="#fff" stroke-width="4" stroke-linejoin="round"><polygon points="256.0,205.0 304.5,240.2 286.0,297.3 226.0,297.3 207.5,240.2" fill="#fff"/> <line x1="256.0" y1="205.0" x2="256.0" y2="150.6"/> <polygon points="286.0,58.3 304.5,115.4 256.0,150.6 207.5,115.4 226.0,58.3" fill="#fff"/> <line x1="256.0" y1="150.6" x2="335.9" y2="146.0"/> <line x1="335.9" y1="146.0" x2="356.2" y2="223.4"/> <line x1="335.9" y1="146.0" x2="355.9" y2="118.5"/> <line x1="304.5" y1="240.2" x2="356.2" y2="223.4"/> <polygon points="453.2,223.4 404.7,258.7 356.2,223.4 374.8,166.4 434.7,166.4" fill="#fff"/> <line x1="356.2" y1="223.4" x2="385.3" y2="298.0"/> <line x1="385.3" y1="298.0" x2="318.0" y2="341.3"/> <line x1="385.3" y1="298.0" x2="417.7" y2="308.5"/> <line x1="286.0" y1="297.3" x2="318.0" y2="341.3"/> <polygon points="347.9,433.5 299.4,398.3 318.0,341.3 377.9,341.3 396.4,398.3" fill="#fff"/> <line x1="318.0" y1="341.3" x2="256.0" y2="392.0"/> <line x1="256.0" y1="392.0" x2="194.0" y2="341.3"/> <line x1="256.0" y1="392.0" x2="256.0" y2="426.0"/> <line x1="226.0" y1="297.3" x2="194.0" y2="341.3"/> <polygon points="115.6,398.3 134.1,341.3 194.0,341.3 212.6,398.3 164.1,433.5" fill="#fff"/> <line x1="194.0" y1="341.3" x2="126.7" y2="298.0"/> <line x1="126.7" y1="298.0" x2="155.8" y2="223.4"/> <line x1="126.7" y1="298.0" x2="94.3" y2="308.5"/> <line x1="207.5" y1="240.2" x2="155.8" y2="223.4"/> <polygon points="77.3,166.4 137.2,166.4 155.8,223.4 107.3,258.7 58.8,223.4" fill="#fff"/> <line x1="155.8" y1="223.4" x2="176.1" y2="146.0"/> <line x1="176.1" y1="146.0" x2="256.0" y2="150.6"/> <line x1="176.1" y1="146.0" x2="156.1" y2="118.5"/></g></g> <g transform="translate(256,256) translate(-117,-113) scale(2.46)" fill="#4dc8b4"><path d="M15,1 H84 L94,17 H1 V15 A14,14 0 0 1 15,1 Z"/><path d="M1,37 H78 V53 H1 Z"/><path d="M1,75 H94 L83,91 H15 A14,14 0 0 1 1,77 Z"/></g> <g font-family="Space Grotesk,Montserrat,Arial,sans-serif" font-weight="700" font-size="46" letter-spacing="6" fill="#fff"> <text><textPath href="#em-top" startOffset="50%" text-anchor="middle">EXALTA</textPath></text> <text font-size="40" letter-spacing="5"><textPath href="#em-bot" startOffset="50%" text-anchor="middle">FIVE CLUB</textPath></text> </g> <g fill="#4dc8b4"><use href="#em-st" transform="translate(44,262) scale(13)"/><use href="#em-st" transform="translate(468,262) scale(13)"/></g> </svg>
-<div><h1 class="ttl"><span class="vh">EXALTA Five League</span><img src="assets/exalta.png" alt="" class="wm"><svg class="fl" viewBox="0 0 543 64" aria-hidden="true"><text x="2" y="54" textLength="539" lengthAdjust="spacing" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="62" fill="#fff">FIVE LEAGUE</text></svg></h1></div>
+
+<img class="efl" src="assets/efl-dark.png" alt="EXALTA Five League"><div><h1 class="ttl"><span class="vh">EXALTA Five League</span><img src="assets/exalta.png" alt="" class="wm"><svg class="fl" viewBox="0 0 543 64" aria-hidden="true"><text x="2" y="54" textLength="539" lengthAdjust="spacing" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="62" fill="#fff">FIVE LEAGUE</text></svg></h1></div>
 <div class="brands"><div class="prof" id="prof"></div><a class="fa" href="https://five-arena.fr/reservation.html" target="_blank" rel="noopener noreferrer" aria-label="Réserver un terrain sur le site de Five Arena Meaux (nouvel onglet)"><img src="assets/five-arena.png" alt=""><span>Réserver ↗</span></a></div>
 </div>
 <nav aria-label="Sections">
@@ -226,6 +226,19 @@ body.ro #status{background:#fff6dc;color:#5a4300;border:1px solid #f0d58a;border
 .r{display:inline-flex;width:26px;height:26px;border-radius:6px;align-items:center;justify-content:center;font-weight:800;color:#fff}.r.V{background:#1f9d55}.r.N{background:#8a94a6}.r.D{background:#c0262d}
 @media(max-width:560px){.fg2{grid-template-columns:minmax(0,1fr)}.fc-st{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fc-card{width:min(260px,80%);margin:4px auto 14px}
+.pst-in{max-width:900px;width:min(900px,94vw)}.pst-b{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.tblk-a{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn.sm{padding:6px 14px;min-height:38px;font-size:14px;font-weight:700;background:#101b52;color:#fff;border-color:#101b52}#pstPng{background:#101b52;color:#fff;border-color:#101b52;font-weight:700}
+.potm .trio{margin-top:auto;margin-bottom:14%;display:flex;align-items:center;gap:clamp(14px,7cqw,22px)}
+.potm .trio .fg{width:clamp(26px,10cqw,34px);height:auto;aspect-ratio:3/2;margin:0}
+.potm .trio .lgi,.potm .trio .cr{width:clamp(28px,11cqw,38px);height:clamp(28px,11cqw,38px);object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+.potm .psb{position:absolute;left:1.5%;top:50%;z-index:3}
+.potm .psb svg{display:block;width:clamp(36px,15cqw,50px);height:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+
+.ps-pick{display:flex;flex-wrap:wrap;gap:6px}.ps-pick label{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd6ea;border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer;background:#fff;color:#101b52}.ps-pick input{position:absolute;opacity:0;pointer-events:none}.ps-pick label:has(input:checked){background:#101b52;color:#fff;border-color:#101b52}.ps-pick label:has(input:disabled:not(:checked)){opacity:.45;cursor:not-allowed}.ps-pick label:focus-within{outline:2px solid #4dc8b4;outline-offset:2px}
+.fc-ps{display:flex;align-items:center;gap:10px;margin:10px 0 0;background:#f6f1e1;border-radius:12px;padding:8px 12px}.fc-ps svg{width:38px;height:auto;flex:none}.fc-ps b{display:block;font-size:14px;color:#101b52}.fc-ps span{font-size:13px;color:#4a5275}
+.potm .ph{top:6%!important;height:54.5%!important;-webkit-mask-image:none!important;mask-image:none!important}
+.potm .in::after{content:'';position:absolute;left:0;right:0;top:60.5%;bottom:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,11,44,.6),rgba(6,11,44,.2) 70%,rgba(6,11,44,0)),repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px);border-top:2px solid #4dc8b4;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.potm.gold .in::after{background:linear-gradient(180deg,rgba(255,246,210,.55),rgba(255,246,210,.15) 70%,transparent),repeating-linear-gradient(115deg,rgba(120,85,10,.06) 0 2px,transparent 2px 9px);border-top-color:#7a5a14}
+.potm .bot,.potm .mo,.potm .psb{z-index:2}
 .potm.gold{background:linear-gradient(160deg,#fff7d1,#d4af37 30%,#fff3c4 50%,#a87b1f 75%,#f5dc8a)}
 .potm.gold .in{color:#3b2a05;background:linear-gradient(118deg,transparent 0 60%,rgba(255,255,255,.25) 60% 61%,transparent 61%),linear-gradient(62deg,transparent 0 25%,rgba(255,255,255,.18) 25% 26%,transparent 26%),radial-gradient(circle at 80% 30%,rgba(255,255,255,.5),transparent 40%),radial-gradient(ellipse at 50% 35%,#f6e39c,#e2c25e 55%,#b98d2a)}
 .potm.gold .in::before{display:none}
@@ -404,8 +417,8 @@ if(cur&&ms.some(m=>m.id===cur))sel.value=cur;
 const m=ms.find(x=>x.id===sel.value),b=$('mBody');
 if(!m){b.innerHTML='<p class="empty">Pas encore de match.</p>';return}
 const t=tally(m.id),max=t[0]?.pts||1;
-if(!t.length){b.innerHTML=`<p class="res">${scoreLine(m)}</p><p class="empty">Aucun vote pour ce match pour l’instant.</p>`;return}
-b.innerHTML=`<p class="res">${scoreLine(m)}</p><div class="two"><div><div class="pc">${mvpCard(t[0],m)}</div><p class="prt" hidden><button type="button" class="dl" data-k="mvp" data-f="png">Télécharger l’image</button><button type="button" class="dl" data-k="mvp" data-f="pdf">PDF à imprimer</button></p><p class="dlmsg" role="status"></p>${m.open?'<p style="text-align:center;margin-top:12px"><span class="prov">Classement provisoire, vote en cours</span></p>':''}</div>
+if(!t.length){b.innerHTML=`<p class="res">${scoreLine(m)}${(m.teamA||[]).length?` <button type="button" class="btn sm" data-poster="${esc(m.id)}" style="margin-left:8px">Affiche Match Day</button>`:''}</p><p class="empty">Aucun vote pour ce match pour l’instant.</p>`;return}
+b.innerHTML=`<p class="res">${scoreLine(m)}${(m.teamA||[]).length?` <button type="button" class="btn sm" data-poster="${esc(m.id)}" style="margin-left:8px">Affiche Match Day</button>`:''}</p><div class="two"><div><div class="pc">${mvpCard(t[0],m)}</div><p class="prt" hidden><button type="button" class="dl" data-k="mvp" data-f="png">Télécharger l’image</button><button type="button" class="dl" data-k="mvp" data-f="pdf">PDF à imprimer</button></p><p class="dlmsg" role="status"></p>${m.open?'<p style="text-align:center;margin-top:12px"><span class="prov">Classement provisoire, vote en cours</span></p>':''}</div>
 <div><table><thead><tr><th>#</th><th>Joueur</th><th style="text-align:right">Points</th></tr></thead><tbody>${t.map((r,i)=>`<tr><td>${i+1}</td><td><button type="button" class="plink" data-fiche="${esc(r.id)}">${av(r.id)}${esc(pName(r.id))}</button><div class="bar" style="width:${Math.round(r.pts/max*100)}%"></div></td><td class="n">${r.pts}</td></tr>`).join('')}</tbody></table>
 <p class="sub" style="margin-top:10px;font-size:14px">${voters(m.id)} votant(s) · 3 points au 1er, 2 au 2e, 1 au 3e.</p></div></div>`;}
 $('mSel').onchange=renderMvp;
@@ -426,26 +439,70 @@ gp:'<rect width="30" height="20" fill="#0a8a3a"/><rect y="2.6" width="30" height
 const NAT={'nicolas-risco':'ro','risco-jr':'ro',mitun:'ta',kirushan:'ta',theo:'pt',fred:'pt',houssam:'ma',faris:'my',akmal:'my',lukas:'es',laeny:'gp'};
 function flagOf(id){const c=natOf(id);if(c==='ta')return'<img class="fg" src="assets/tamil.png" alt="">';return`<svg class="fg" viewBox="0 0 30 20" aria-hidden="true">${FLAG[c]}</svg>`}
 function lockup(){return`<div class="lk"><img class="cr" src="assets/crest.png" alt=""><div class="lkt"><img src="assets/exalta.png" alt="EXALTA"><svg viewBox="0 0 543 64" aria-label="Five League"><text x="2" y="54" textLength="539" lengthAdjust="spacing" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="62" fill="#fff">FIVE LEAGUE</text></svg></div></div>`}
+const PS=[
+['finesse','Tir enroulé','Frappe','Frappes enroulées plus rapides, plus courbées et plus précises.','<path d="M4 19C5 9 11 5 19 6"/><path d="M15 3l4 3-3 4"/><circle cx="5" cy="19" r="2" fill="currentColor"/>'],
+['power','Frappe puissante','Frappe','Frappes en force plus rapides et plus puissantes.','<circle cx="16" cy="12" r="5"/><path d="M2 8h7M1 12h8M2 16h7"/>'],
+['chip','Piqué','Frappe','Piqués plus rapides et plus précis.','<path d="M3 20Q12 -2 21 20"/><circle cx="12" cy="7" r="2.2" fill="currentColor"/><path d="M8 20h8"/>'],
+['lowdriven','Frappe rasante','Frappe','Frappes rasantes plus rapides et plus précises.','<path d="M3 17h16"/><path d="M16 14l3 3-3 3"/><circle cx="6" cy="12" r="2.4" fill="currentColor"/><path d="M3 21h18" opacity=".5"/>'],
+['deadball','Coups de pied arrêtés','Frappe','Coups francs, corners et penaltys plus rapides, plus brossés et plus précis.','<path d="M6 21V3"/><path d="M6 4h11l-3 4 3 4H6"/><circle cx="16" cy="19" r="2.2" fill="currentColor"/>'],
+['header','Tête précise','Frappe','Têtes plus précises et plus puissantes.','<circle cx="12" cy="15" r="5"/><circle cx="12" cy="4.5" r="2.4" fill="currentColor"/><path d="M12 8v1.5"/>'],
+['acrobatic','Acrobate','Frappe','Reprises de volée plus précises, avec des gestes acrobatiques.','<path d="M5 16a7 7 0 1 1 7 4"/><path d="M9 17l3 3-3 3"/><circle cx="17" cy="5" r="2.2" fill="currentColor"/>'],
+['gamechanger','Décisif','Frappe','Frappes fantaisie et trivela plus précises.','<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>'],
+['incisive','Passe tranchante','Passe','Passes en profondeur plus précises et plus rapides.','<path d="M2 12h18"/><path d="M16 8l4 4-4 4"/><circle cx="9" cy="5" r="2" fill="currentColor"/><circle cx="9" cy="19" r="2" fill="currentColor"/>'],
+['pinged','Passe appuyée','Passe','Passes au sol plus rapides, sans être plus dures à contrôler.','<path d="M4 6l6 6-6 6M12 6l6 6-6 6"/>'],
+['longball','Passe longue','Passe','Ballons longs plus précis, plus rapides et plus durs à intercepter.','<path d="M3 19Q10 1 21 15"/><path d="M17 15h4v-4"/>'],
+['tiki','Tiki-taka','Passe','Passes en une touche plus précises, avec des talonnades.','<circle cx="12" cy="4" r="2" fill="currentColor"/><circle cx="4" cy="19" r="2" fill="currentColor"/><circle cx="20" cy="19" r="2" fill="currentColor"/><path d="M10.5 6L5.5 16.5M7 19h10M18.5 16.5L13.5 6"/>'],
+['whipped','Centre brossé','Passe','Centres plus rapides, plus précis et plus brossés.','<path d="M3 20C3 9 10 4 20 6"/><path d="M16 3l4 3-4 3"/><path d="M3 20h5"/>'],
+['inventive','Passe inventive','Passe','Passes fantaisie et trivela plus précises.','<path d="M3 21L14 10"/><path d="M17 2v4M15 4h4M20 9v3M18.5 10.5h3M13 6l1 1"/>'],
+['technical','Technique','Contrôle','Dribble contrôlé plus rapide et virages plus précis.','<path d="M4 20c4 0 4-5 8-5s4-6 8-6"/><path d="M4 9c3 0 3 3 6 3"/><circle cx="20" cy="5" r="2" fill="currentColor"/>'],
+['rapid','Rapide','Contrôle','Plus rapide balle au pied, moins d’erreurs en sprint.','<path d="M13 2L5 13h6l-1 9 8-11h-6z" fill="currentColor"/>'],
+['firsttouch','Premier contrôle','Contrôle','Contrôles plus sûrs et enchaînement plus rapide.','<path d="M5 3v8a7 7 0 0 0 14 0V3"/><path d="M5 7h4M15 7h4"/><circle cx="12" cy="11" r="2.4" fill="currentColor"/>'],
+['trickster','Feinteur','Contrôle','Gestes techniques uniques (flicks).','<path d="M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a4.5 4.5 0 1 0-9 0a7.5 7.5 0 1 0 15 0"/>'],
+['pressproven','Anti-pressing','Contrôle','Garde mieux le ballon sous pression, même face à plus costaud.','<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><circle cx="12" cy="11" r="3" fill="currentColor"/>'],
+['jockey','Temporisation','Défense','Défense en 1 contre 1 plus rapide.','<path d="M3 8h9M8 4l4 4-4 4M21 16h-9M16 12l-4 4 4 4"/>'],
+['block','Contre','Défense','Plus d’allonge pour contrer les frappes.','<path d="M3 5h18v14H3z"/><path d="M3 12h18M9 5v7M15 12v7"/>'],
+['intercept','Interception','Défense','Plus d’allonge et garde le ballon sur les interceptions.','<path d="M2 12h7M15 12h7"/><path d="M12 4v16"/><path d="M9 9l-3 3 3 3"/>'],
+['anticipate','Anticipation','Défense','Tacles debout plus réussis, garde le ballon.','<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/>'],
+['slide','Tacle glissé','Défense','Tacles glissés qui gardent le ballon dans les pieds.','<path d="M3 18l13-6"/><path d="M3 21h18"/><circle cx="19" cy="10" r="2.4" fill="currentColor"/>'],
+['aerial','Forteresse aérienne','Défense','Saute plus haut, domine les duels aériens en défense.','<path d="M5 21V9h3V6h3v3h2V6h3v3h3v12z"/><circle cx="12" cy="2.5" r="1.8" fill="currentColor"/>'],
+['quickstep','Démarrage','Physique','Accélération explosive plus rapide.','<path d="M3 12h4M2 8h4M2 16h4"/><path d="M9 5l7 7-7 7M14 5l7 7-7 7"/>'],
+['relentless','Infatigable','Physique','Moins de fatigue pendant le match, récupère plus vite.','<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 10v4"/><path d="M6 10h3v4H6zM11 10h3v4h-3z" fill="currentColor"/>'],
+['bruiser','Costaud','Physique','Plus de puissance dans les duels physiques.','<path d="M4 12h6M7 8l4 4-4 4"/><path d="M14 4v16"/><path d="M17 7l3-2M17 12h4M17 17l3 2"/>'],
+['enforcer','Colosse','Physique','Meilleures charges à l’épaule et protège mieux en dribble.','<path d="M4 20v-5a8 8 0 0 1 16 0v5"/><path d="M12 7V3M9 5l3-3 3 3"/>'],
+['longthrow','Longue touche','Physique','Touches plus longues.','<circle cx="12" cy="6" r="3.5"/><path d="M6 21l3-11M18 21l-3-11"/>'],
+['farthrow','Longue relance','Gardien','Relances à la main plus longues et plus précises.','<path d="M4 20l6-6"/><path d="M10 14Q15 4 21 6"/><path d="M17 3l4 3-3 3"/>'],
+['footwork','Face-à-face','Gardien','Meilleurs réflexes dans les face-à-face.','<path d="M3 20V6h18v14"/><path d="M3 10h18" opacity=".5"/><circle cx="12" cy="15" r="2.4" fill="currentColor"/>'],
+['crossclaimer','Maître des airs','Gardien','Plus sûr sur les centres et les coups de pied arrêtés adverses.','<path d="M8 21v-7l-2-5 2-1 2 4V6l2-1 2 1v6l2-4 2 1-2 5v7"/><circle cx="12" cy="2.5" r="1.8" fill="currentColor"/>'],
+['rushout','Sortie rapide','Gardien','Sort plus vite de sa cage.','<path d="M3 20V6h8v14"/><path d="M13 13h8M17 9l4 4-4 4"/>'],
+['farreach','Grande détente','Gardien','Meilleur sur les frappes de loin.','<path d="M2 12h20"/><path d="M6 8l-4 4 4 4M18 8l4 4-4 4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>'],
+['deflector','Déviation','Gardien','Détourne les ballons vers des zones sûres.','<path d="M3 20l9-9"/><path d="M12 11l9-6"/><path d="M17 4h4v4"/><path d="M10 7l4 4" stroke-width="3"/>'],
+];
+const PS_DEF={'nicolas-risco':'technical',mitun:'incisive','risco-jr':'enforcer',theo:'relentless',matthieu:'tiki',houssam:'pressproven',faris:'intercept',lukas:'trickster',akmal:'slide',benjamin:'gamechanger',bedier:'jockey',fred:'pinged',kirushan:'inventive',smagiel:'footwork',lillian:'block',laeny:'quickstep'};
+const PS_HEX='12,1 22,6.5 22,17.5 12,23 2,17.5 2,6.5';
+function psSvg(k,cls){const x=PS.find(y=>y[0]===k);if(!x)return'';return`<svg class="${cls||''}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="${PS_HEX}" fill="#c9a24c" stroke="#fff3c4" stroke-width=".6"/><polygon points="12,1.6 21.4,6.8 21.4,12 2.6,12 2.6,6.8" fill="#f1d68f" opacity=".55"/><g transform="translate(5,5) scale(.583)" fill="none" stroke="#2a1e05" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${x[4]}</g></svg>`}
+function psOf(id){const p=typeof profOf==='function'?profOf(id):null,v=p&&p.ps&&p.ps[0];if(v&&PS.some(x=>x[0]===v))return[v];return PS_DEF[id]?[PS_DEF[id]]:[]}
+function psBadges(id){const l=psOf(id);if(!l.length)return'';const x=PS.find(y=>y[0]===l[0]);return`<div class="psb" title="PlayStyle+ : ${esc(x[1])}">${psSvg(l[0])}</div>`}
+function trio(id,light){return`<div class="trio">${flagOf(id)}<img class="lgi" src="assets/efl-${light?'light':'dark'}.png" alt="EXALTA Five League"><img class="cr" src="assets/crest.png" alt="EXALTA Five Club"></div>`}
 function badges(id){return`<div class="bdg">${flagOf(id)}<img class="cr" src="assets/crest.png" alt=""></div>`}
 const MO3=['JAN','FÉV','MARS','AVR','MAI','JUIN','JUIL','AOÛT','SEPT','OCT','NOV','DÉC'];
 function potmCard(r,k){const u=pPhoto(r.id),mo=k==='all'?'SAISON':MO3[+k.slice(5,7)-1],yr=k==='all'?'':k.slice(0,4);
-CARDS.potm={kind:'potm',id:r.id,top:mo,sub:k==='all'?'POTS':'POTM',year:yr,stats:[['MATCHS',r.j],['VICT.',r.w],['VOTES',r.votes],['MVP',r.mvp]],file:'POTM-'+(k==='all'?'saison':k)};
+CARDS.potm={kind:'potm',id:r.id,top:mo,sub:k==='all'?'POTS':'POTM',year:yr,stats:[['MATCHS',r.j],['VICT.',r.w],['VOTES',r.votes],['MVP',r.mvp]],file:'POTM-'+(k==='all'?'saison':k),ps:psOf(r.id)};
 return`<div class="potm" role="img" aria-label="Carte joueur ${k==='all'?'de la saison':'du mois'} : ${esc(pName(r.id))}"><div class="in">${u?`<img class="ph" src="${u}" alt="">`:''}
-<div class="mo"><b>${mo}</b><span>${k==='all'?'POTS':'POTM'}</span><i></i>${flagOf(r.id)}${yr?`<small>${yr}</small>`:''}</div>
+<div class="mo"><b>${mo}</b><span>${k==='all'?'POTS':'POTM'}</span><i></i>${yr?`<small>${yr}</small>`:''}</div>${psBadges(r.id)}
 <div class="bot"><span class="nm">${esc(pName(r.id))}</span>
 <div class="st"><div><em>MATCHS</em><strong>${r.j}</strong></div><div><em>VICT.</em><strong>${r.w}</strong></div><div><em>VOTES</em><strong>${r.votes}</strong></div><div><em>MVP</em><strong>${r.mvp}</strong></div></div>
-${lockup().replace('assets/exalta.png','assets/exalta-navy.png')}</div></div></div>`}
+${trio(r.id)}</div></div></div>`}
 function mvpCard(r,m){const u=pPhoto(r.id),d=m.date||'',mo=d?MO3[+d.slice(5,7)-1]:'',dd=d?String(+d.slice(8,10)):'';
 const inA=(m.teamA||[]).includes(r.id),inB=(m.teamB||[]).includes(r.id);let res='—';
 if(m.result==='N'&&(inA||inB))res='N';else if((m.result==='A'&&inA)||(m.result==='B'&&inB))res='V';else if(m.result&&(inA||inB))res='D';
-CARDS.mvp={kind:'mvp',id:r.id,top:'MVP',sub:dd+' '+mo,year:'',stats:[['POINTS',r.pts],['VOTES',r.n],['RÉSULTAT',res]],file:'MVP-'+d};
+CARDS.mvp={kind:'mvp',id:r.id,top:'MVP',sub:dd+' '+mo,year:'',stats:[['POINTS',r.pts],['VOTES',r.n],['RÉSULTAT',res]],file:'MVP-'+d,ps:psOf(r.id)};
 return`<div class="potm mvp" role="img" aria-label="Carte MVP du match : ${esc(pName(r.id))}"><div class="in">
 <svg class="ol" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="10.5,2.6 89.5,2.6 96.6,7 96.6,85.6 50,97 3.4,85.6 3.4,7" fill="none" stroke="#4dc8b4" stroke-opacity=".9" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
 ${u?`<img class="ph" src="${u}" alt="">`:''}
-<div class="mo"><b>MVP</b><span>${dd} ${mo}</span><i></i>${flagOf(r.id)}</div>
+<div class="mo"><b>MVP</b><span>${dd} ${mo}</span><i></i></div>${psBadges(r.id)}
 <div class="bot"><span class="nm">${esc(pName(r.id))}</span>
 <div class="st"><div><em>POINTS</em><strong>${r.pts}</strong></div><div><em>VOTES</em><strong>${r.n}</strong></div><div><em>RÉSULTAT</em><strong>${res}</strong></div></div>
-${lockup()}</div></div></div>`}
+${trio(r.id)}</div></div></div>`}
 /* export carte : image et PDF */
 const CARDS={};const DL={save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}};document.body.classList.add('can-dl');
 function loadImg(src){return new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src})}
@@ -468,26 +525,28 @@ const ring=(r0,r1,col)=>{y.beginPath();y.arc(cx,cy,r1,0,7);y.arc(cx,cy,r0,0,7,tr
 ring(R*.30,R*.40,'#4dc8b4');ring(R*.47,R*.52,'rgba(77,200,180,.45)');
 y.globalCompositeOperation='destination-in';g=y.createLinearGradient(0,0,0,.5*H);g.addColorStop(0,'#000');g.addColorStop(.6,'#000');g.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=g;y.fillRect(0,0,W,.5*H);x.drawImage(o,0,0)}
 g=x.createRadialGradient(W/2,1.08*H,0,W/2,1.08*H,.55*H);g.addColorStop(0,'rgba(77,200,180,.45)');g.addColorStop(1,'rgba(77,200,180,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
-const u=pPhoto(c.id);if(u){try{const im=await loadImg(u),bw=.82*W,bh=.6*H,bx=1.04*W-bw,by=.06*H,sc=Math.min(bw/im.width,bh/im.height),iw=im.width*sc,ih=im.height*sc;
+const u=pPhoto(c.id);if(u){try{const im=await loadImg(u),bw=.82*W,bh=.545*H,bx=1.04*W-bw,by=.06*H,sc=Math.min(bw/im.width,bh/im.height),iw=im.width*sc,ih=im.height*sc;
 const o=document.createElement('canvas');o.width=W;o.height=H;const y=o.getContext('2d');y.drawImage(im,bx+(bw-iw)/2,by+bh-ih,iw,ih);
-y.globalCompositeOperation='destination-in';g=y.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'#000');g.addColorStop(.88,'#000');g.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=g;y.fillRect(0,0,W,H);
+y.globalCompositeOperation='destination-in';g=y.createLinearGradient(0,by,0,by+bh);y.fillStyle='#000';y.fillRect(0,0,W,by+bh);
 x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=30;x.shadowOffsetY=16;x.drawImage(o,0,0);x.restore()}catch(e){}}
+{const ly=.605*H;g=x.createLinearGradient(0,ly,0,H);g.addColorStop(0,'rgba(6,11,44,.6)');g.addColorStop(.7,'rgba(6,11,44,.2)');g.addColorStop(1,'rgba(6,11,44,0)');x.fillStyle=g;x.fillRect(0,ly,W,H-ly);
+x.save();x.beginPath();x.rect(0,ly,W,H-ly);x.clip();x.strokeStyle='rgba(255,255,255,.035)';x.lineWidth=2*f;for(let t=-H;t<W+H;t+=9*f){x.beginPath();x.moveTo(t,ly);x.lineTo(t-(H-ly)*.47,H);x.stroke()}x.restore();
+g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(77,200,180,0)');g.addColorStop(.12,'#4dc8b4');g.addColorStop(.88,'#4dc8b4');g.addColorStop(1,'rgba(77,200,180,0)');x.fillStyle=g;x.fillRect(0,ly-f,W,2.2*f)}
 if(red){x.strokeStyle='rgba(77,200,180,.9)';x.lineWidth=4;x.beginPath();[[10.5,2.6],[89.5,2.6],[96.6,7],[96.6,85.6],[50,97],[3.4,85.6],[3.4,7]].forEach(([a,b],i)=>{i?x.lineTo(a*W/100,b*H/100):x.moveTo(a*W/100,b*H/100)});x.closePath();x.stroke()}
 x.textAlign='center';x.textBaseline='alphabetic';x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=12;
 x.font=`700 ${Math.round(44*f)}px "Space Grotesk",sans-serif`;const tw=x.measureText(c.top).width,mx=.09*W+tw/2,t0=.09*H;
 x.fillStyle='#fff';x.fillText(c.top,mx,t0+40*f);
 x.font=`700 ${Math.round(17*f)}px "Space Grotesk",sans-serif`;LS(2*f);x.fillStyle='#7fe3d2';x.fillText(c.sub,mx,t0+61*f);LS(0);x.restore();
 x.fillStyle='#4dc8b4';x.fillRect(mx-15*f,t0+68*f,30*f,2*f);
-let yy=t0+76*f;try{const fl=await flagImg(c.id);x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=8;x.drawImage(fl,mx-17*f,yy,34*f,23*f);x.restore();yy+=23*f+8*f}catch(e){}
+let yy=t0+80*f;
 if(c.year){x.save();x.translate(mx,yy+16*f);x.rotate(-Math.PI/2);x.fillStyle='#cfe0ff';x.font=`700 ${Math.round(10*f)}px "Space Grotesk",sans-serif`;LS(2*f);x.fillText(c.year,0,4*f);LS(0);x.restore()}
+for(const k of (c.ps||[]).slice(0,1)){try{const im=await loadImg(URL.createObjectURL(new Blob([psSvg(k).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" ')],{type:'image/svg+xml'}))),sz=50*f;x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=8;x.drawImage(im,.015*W,.5*H,sz,sz);x.restore()}catch(e){}}
 x.save();x.translate(W/2,.61*H+42*f);x.rotate(-4*Math.PI/180);x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=24;x.fillStyle='#fff';x.font=`${Math.round(54*f)}px "Mr Dafoe",cursive`;x.fillText(pName(c.id),0,0);x.restore();
 const cols=c.stats.map(([l,v])=>{x.font=`700 ${Math.round(11*f)}px "Space Grotesk",sans-serif`;LS(1.5*f);const a=x.measureText(l).width;LS(0);x.font=`700 ${Math.round(26*f)}px "Space Grotesk",sans-serif`;return Math.max(a,x.measureText(String(v)).width)});
 const gap=24*f,tot=cols.reduce((a,b)=>a+b,0)+gap*(cols.length-1);let sx=W/2-tot/2;const sy=.61*H+72*f;
 c.stats.forEach(([l,v],i)=>{const m=sx+cols[i]/2;x.fillStyle='#7fe3d2';x.font=`700 ${Math.round(11*f)}px "Space Grotesk",sans-serif`;LS(1.5*f);x.fillText(l,m,sy);LS(0);x.fillStyle='#fff';x.font=`700 ${Math.round(26*f)}px "Space Grotesk",sans-serif`;x.fillText(String(v),m,sy+28*f);sx+=cols[i]+gap});
-try{const [cr,wm]=await Promise.all([loadImg('assets/crest.png'),loadImg('assets/exalta.png')]);
-const cs=42*f,ww=104*f,wh=ww*wm.height/wm.width,fh=ww*64/543,gp=10*f,th=wh+3*f+fh,tot2=cs+gp+ww,lx=W/2-tot2/2,ly=H-44*f-Math.max(cs,th);
-x.drawImage(cr,lx,ly+(Math.max(cs,th)-cs)/2,cs,cs);const tx=lx+cs+gp,ty=ly+(Math.max(cs,th)-th)/2;x.drawImage(wm,tx,ty,ww,wh);
-x.fillStyle='#fff';x.textAlign='left';x.font=`700 ${Math.round(fh*.97)}px "Space Grotesk",sans-serif`;const lw=x.measureText('FIVE LEAGUE').width,ls=(ww-lw)/10;LS(ls);x.fillText('FIVE LEAGUE',tx,ty+wh+3*f+fh*.84);LS(0)}catch(e){}
+try{const [fl,lg,cr]=await Promise.all([flagImg(c.id),loadImg('assets/efl-dark.png'),loadImg('assets/crest.png')]);const fw=34*f,fh=23*f,is=38*f,gp=22*f,tot=fw+is*2+gp*2,y0=H-54*f-is;let px=W/2-tot/2;
+x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=8;x.drawImage(fl,px,y0+(is-fh)/2,fw,fh);px+=fw+gp;x.drawImage(lg,px,y0,is,is);px+=is+gp;x.drawImage(cr,px,y0,is,is);x.restore()}catch(e){}
 x.restore();return cv}
 async function pdfFrom(cv){if(!window.jspdf){await new Promise((ok,ko)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';t.onload=ok;t.onerror=ko;document.head.appendChild(t)})}
 const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),w=90,h=w*cv.height/cv.width;doc.addImage(cv.toDataURL('image/png'),'PNG',(210-w)/2,25,w,h);return doc.output('arraybuffer')}
@@ -649,10 +708,85 @@ const ds=[...new Set([d,$('sDate2').value,$('sDate3').value].filter(Boolean))].s
 catch(err){$('sMsg').textContent='Création impossible.'}};
 
 
+const LOGO_EFL_L='assets/efl-light.png',LOGO_CREST='assets/crest.png',LOGO_EFL='assets/efl-dark.png',LOGO_FA='assets/five-arena.png';
+/* AFFICHE MATCH DAY */
+const NUM_DEF={fred:6,lillian:4,matthieu:8,laeny:7,'nicolas-risco':10,'risco-jr':5,faris:2,kirushan:3,mitun:10,lukas:9};
+const POS_DEF={fred:'DC',lillian:'DC',matthieu:'MC',laeny:'MC','nicolas-risco':'ATT','risco-jr':'ATT',faris:'DC',kirushan:'DC',mitun:'MC',lukas:'ATT',smagiel:'GB',theo:'MC',houssam:'ATT',akmal:'DC',fred_:'DC'};
+const POS_AB={Gardien:'GB','Défenseur':'DC',Milieu:'MC',Attaquant:'ATT',Polyvalent:'POL'};
+function numOf(id){const p=typeof profOf==='function'?profOf(id):null;return(p&&p.numero)||NUM_DEF[id]||''}
+function posOf(id){const p=typeof profOf==='function'?profOf(id):null;return(p&&POS_AB[p.poste])||POS_DEF[id]||''}
+function journeeOf(m){const l=matches.filter(x=>(x.teamA||[]).length&&x.date).sort((a,b)=>(a.date+(a.drawnAt||0)).localeCompare(b.date+(b.drawnAt||0))+((a.drawnAt||0)-(b.drawnAt||0))*0);const i=l.findIndex(x=>x.id===m.id);return i<0?l.length+1:i+1}
+async function renderPoster(m,s){
+const W=1600,H=1000,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+try{await Promise.all([document.fonts.load('700 60px "Space Grotesk"'),document.fonts.load('120px "Anton"')])}catch(e){}
+const LS=v=>{if('letterSpacing' in x)x.letterSpacing=v+'px'};const img=src=>loadImg(src).catch(()=>null);let g;
+const svgImg=svg=>img(URL.createObjectURL(new Blob([svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" ')],{type:'image/svg+xml'})));
+const TC={a:['#4dc8b4','#6f7bff'],b:['#ff3b5c','#ff7ad9']};
+// stade de nuit
+g=x.createRadialGradient(W/2,H*.35,0,W/2,H*.35,W*.75);g.addColorStop(0,'#1b2a73');g.addColorStop(.55,'#0b1445');g.addColorStop(1,'#03061c');x.fillStyle=g;x.fillRect(0,0,W,H);
+const spot=(cx,cy,r,col)=>{g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)};
+spot(140,-40,520,'rgba(120,200,255,.35)');spot(W-140,-40,520,'rgba(255,120,170,.3)');spot(W/2,-80,420,'rgba(255,255,255,.18)');
+x.save();x.globalCompositeOperation='lighter';[[140,-40,1],[W-140,-40,-1]].forEach(([sx,sy,d])=>{for(let i=0;i<7;i++){const a=(d>0?.35:Math.PI-.35)+d*i*.12;g=x.createLinearGradient(sx,sy,sx+Math.cos(a)*900,sy+Math.sin(a)*900);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(255,255,255,0)');x.strokeStyle=g;x.lineWidth=30;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+Math.cos(a)*900,sy+Math.sin(a)*900);x.stroke()}});
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<140;i++){const bx=rnd()*W,by=rnd()*H*.45,r=1+rnd()*3;x.fillStyle=`rgba(255,255,255,${.15+rnd()*.5})`;x.beginPath();x.arc(bx,by,r,0,7);x.fill()}x.restore();
+// terrains neon
+const P={a:[60,250,680,650],b:[W-740,250,680,650]};
+const pitch=(k)=>{const [px,py,pw,ph]=P[k],[c1,c2]=TC[k];g=x.createLinearGradient(px,py,px+pw,py+ph);g.addColorStop(0,c1);g.addColorStop(1,c2);
+x.save();x.fillStyle='rgba(5,10,38,.45)';x.fillRect(px,py,pw,ph);x.strokeStyle=g;x.lineWidth=3;x.shadowColor=c1;x.shadowBlur=18;
+x.strokeRect(px,py,pw,ph);x.strokeRect(px+pw*.2,py,pw*.6,ph*.2);x.strokeRect(px+pw*.36,py,pw*.28,ph*.07);
+x.beginPath();x.arc(px+pw/2,py+ph*.2,pw*.1,.15*Math.PI,.85*Math.PI);x.stroke();
+x.beginPath();x.arc(px+pw/2,py+ph,pw*.15,Math.PI,2*Math.PI);x.stroke();x.restore()};
+pitch('a');pitch('b');
+// titres
+const title=(txt,cx,k)=>{x.save();x.translate(cx,150);x.transform(1,0,-.2,1,0,0);x.textAlign='center';x.font='96px "Anton",Impact,sans-serif';LS(2);x.shadowColor=TC[k][0];x.shadowBlur=30;g=x.createLinearGradient(0,-90,0,10);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#cfe0ff');x.fillStyle=g;x.fillText(txt,0,0);x.shadowBlur=0;x.lineWidth=1.5;x.strokeStyle='rgba(255,255,255,.5)';x.strokeText(txt,0,0);LS(0);x.restore();
+x.textAlign='center';x.fillStyle='rgba(255,255,255,.85)';x.font='500 19px "Space Grotesk",sans-serif';LS(5);x.fillText('PLUS QU’UN JEU, UNE ÉQUIPE',cx,192);LS(0)};
+title('ÉQUIPE '+(m.nameA||'Bleue').toUpperCase(),400,'a');title('ÉQUIPE '+(m.nameB||'Rouge').toUpperCase(),W-400,'b');
+// centre : ligue + VS
+const [lg,cr,fa]=await Promise.all([img(LOGO_EFL),img(LOGO_CREST),img(LOGO_FA)]);
+x.save();x.shadowColor='rgba(77,200,180,.8)';x.shadowBlur=24;if(lg)x.drawImage(lg,W/2-55,26,110,110);x.restore();
+x.textAlign='center';x.fillStyle='#fff';x.font='700 15px "Space Grotesk",sans-serif';LS(4);x.fillText('EXALTA FIVE LEAGUE',W/2,160);LS(0);
+const J=journeeOf(m);x.fillStyle='#7fe3d2';x.font='700 17px "Space Grotesk",sans-serif';LS(5);x.fillText('JOURNÉE '+J,W/2,186);LS(0);
+x.save();x.translate(W/2,330);x.transform(1,0,-.2,1,0,0);x.font='120px "Anton",Impact,sans-serif';x.textAlign='center';x.shadowColor='rgba(150,180,255,.9)';x.shadowBlur=30;g=x.createLinearGradient(0,-100,0,10);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#c9d6ff');g.addColorStop(1,'#8fa3e8');x.fillStyle=g;x.fillText('VS',0,0);x.restore();
+// cartes
+const SH=[[.1,0],[.9,0],[1,.08],[1,.84],[.5,1],[0,.84],[0,.08]];
+async function card(id,cx,cy,cw,k){const ch=cw*1.36,X=cx-cw/2,Y=cy,f=cw/150,[c1,c2]=TC[k];const path=q=>{x.beginPath();SH.forEach(([a,b],i)=>{const px=X+cw/2+(a*cw-cw/2)*q,py=Y+ch/2+(b*ch-ch/2)*q;i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath()};
+x.save();x.shadowColor=c1;x.shadowBlur=22;g=x.createLinearGradient(X,Y,X+cw,Y+ch);g.addColorStop(0,c1);g.addColorStop(.5,'#ffffff');g.addColorStop(1,c2);path(1);x.fillStyle=g;x.fill();x.restore();
+x.save();path(1-6/cw);x.clip();g=x.createLinearGradient(X,Y,X+cw*.5,Y+ch);g.addColorStop(0,'#1d2c78');g.addColorStop(.6,'#0b1445');g.addColorStop(1,'#050a26');x.fillStyle=g;x.fillRect(X,Y,cw,ch);
+x.globalCompositeOperation='lighter';g=x.createRadialGradient(X+cw*.85,Y+ch*.15,0,X+cw*.85,Y+ch*.15,cw*.8);g.addColorStop(0,c2+'55');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(X,Y,cw,ch);
+x.strokeStyle='rgba(255,255,255,.06)';x.lineWidth=2;for(let t=X-ch;t<X+cw+ch;t+=10*f){x.beginPath();x.moveTo(t,Y);x.lineTo(t-ch*.5,Y+ch);x.stroke()}x.globalCompositeOperation='source-over';
+const sep=Y+ch*.58,u=pPhoto(id);if(u){const im=await img(u);if(im){const bw=cw*.8,bh=ch*.5,sc=Math.min(bw/im.width,bh/im.height),iw=im.width*sc,ih=im.height*sc;x.save();x.beginPath();x.rect(X,Y,cw,sep-Y);x.clip();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=12;x.drawImage(im,X+cw*.56-iw/2,sep-ih,iw,ih);x.restore()}}
+g=x.createLinearGradient(X,0,X+cw,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.15,c1);g.addColorStop(.85,c2);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(X,sep-1.2*f,cw,2.4*f);
+
+x.textAlign='left';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6;x.font=`700 ${Math.round(30*f)}px "Space Grotesk",sans-serif`;x.fillText(String(numOf(id)||''),X+cw*.1,Y+ch*.2);
+x.font=`700 ${Math.round(12*f)}px "Space Grotesk",sans-serif`;LS(1.5*f);x.fillStyle='#bfe9e1';x.fillText(posOf(id),X+cw*.1,Y+ch*.28);LS(0);x.shadowBlur=0;
+x.textAlign='center';x.fillStyle='#fff';let fs=17*f;x.font=`700 ${fs}px "Space Grotesk",sans-serif`;LS(1*f);while(x.measureText(pName(id).toUpperCase()).width>cw*.88&&fs>9){fs-=.5;x.font=`700 ${fs}px "Space Grotesk",sans-serif`}x.fillText(pName(id).toUpperCase(),X+cw/2,sep+ch*.085);LS(0);
+{const fl=await flagImg(id).catch(()=>null),is=19*f,fw2=22*f,fh2=15*f,gp=9*f,tot=fw2+is*2+gp*2,py=Y+ch*.765;let px=X+cw/2-tot/2;if(fl)x.drawImage(fl,px,py+(is-fh2)/2,fw2,fh2);px+=fw2+gp;if(le)x.drawImage(le,px,py,is,is);px+=is+gp;if(cr)x.drawImage(cr,px,py,is,is)}
+
+const kk=psOf(id)[0],it=kk&&PS.find(y=>y[0]===kk);if(it){const bi=await svgImg(psSvg(kk));let lf=10*f;x.font=`700 ${lf}px "Space Grotesk",sans-serif`;LS(.8*f);while(x.measureText(it[1].toUpperCase()).width>cw*.7&&lf>6){lf-=.25;x.font=`700 ${lf}px "Space Grotesk",sans-serif`}x.fillStyle='#ffe9a8';x.fillText(it[1].toUpperCase(),X+cw/2,sep+ch*.145);LS(0);x.restore();if(bi){x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=8;x.drawImage(bi,X-12*f,Y+ch*.45,34*f,34*f);x.restore()}return}
+x.restore()}
+const le=await img(LOGO_EFL);
+const ORD={GB:0,DC:1,DG:1,DD:1,MC:2,MG:2,MD:2,POL:2,ATT:3};
+const team=async(ids,k)=>{const [px,py,pw,ph]=P[k];const l=[...ids].sort((a,b)=>(ORD[posOf(a)]??2)-(ORD[posOf(b)]??2));const n=l.length;if(!n)return;
+const m2=n-1,rows=[1,Math.ceil(m2/2),Math.floor(m2/2)].filter(v=>v>0),mx=Math.max(...rows),cw=Math.min(150,pw/(mx+.6)),ch=cw*1.36,gapY=(ph-ch*rows.length)/(rows.length+1);let i=0;
+for(let r=0;r<rows.length;r++){const k2=rows[r],cy=py+gapY*(r+1)+ch*r-(r===0?gapY*.6:0);for(let j=0;j<k2;j++){const cx=px+pw*(k2===1?.5:(k2===2?[.27,.73][j]:(j+1)/(k2+1)));await card(l[i++],cx,cy,cw,k)}}};
+await team(m.teamA||[],'a');await team(m.teamB||[],'b');
+// pied
+const d=(fmtDate(m.date)||'').toUpperCase(),info=[d,(s&&s.start||'').toUpperCase(),(s&&s.field||'').toUpperCase(),'FIVE ARENA MEAUX'].filter(Boolean).join('  •  ');
+x.font='700 22px "Space Grotesk",sans-serif';LS(2);const iw=x.measureText(info).width+60;g=x.createLinearGradient(W/2-iw/2,0,W/2+iw/2,0);g.addColorStop(0,'rgba(77,200,180,.0)');g.addColorStop(.1,'rgba(77,200,180,.25)');g.addColorStop(.9,'rgba(255,59,92,.25)');g.addColorStop(1,'rgba(255,59,92,0)');x.fillStyle=g;x.fillRect(W/2-iw/2,925,iw,48);
+x.fillStyle='#fff';x.textAlign='center';x.fillText(info,W/2,957);LS(0);
+x.fillStyle='rgba(255,255,255,.6)';x.font='500 13px "Space Grotesk",sans-serif';LS(3);x.fillText('5 PLACE DE BEAUVAL, 77100 MEAUX',W/2,990);LS(0);
+x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=10;if(cr)x.drawImage(cr,60,912,74,74);if(fa){const h=64,w=h*fa.width/fa.height;x.drawImage(fa,W-60-w,917,w,h)}x.restore();
+return cv}
+async function openPoster(mid){const m=matches.find(x=>x.id===mid);if(!m)return;const s=curSess();const ov=document.createElement('div');ov.className='lp pst';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Affiche Match Day');
+ov.innerHTML=`<div class="lp-in pst-in"><button type="button" class="link fc-x" aria-label="Fermer">✕</button><h2 style="margin:0 0 10px">Affiche Match Day</h2><p class="sub" id="pstMsg" role="status">Préparation de l’affiche…</p><div id="pstBox"></div><p class="pst-b"><button type="button" class="btn" id="pstPng" disabled>Télécharger l’image</button><button type="button" class="btn ghost" id="pstPdf" disabled>PDF à imprimer</button></p></div>`;
+document.body.appendChild(ov);const close=()=>ov.remove();ov.querySelector('.fc-x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});
+try{const cv=await renderPoster(m,s),im=new Image();im.src=cv.toDataURL('image/png');im.alt='Affiche Match Day';im.style.cssText='width:100%;height:auto;display:block;border-radius:10px';$('pstBox').appendChild(im);$('pstMsg').textContent='Partage-la sur Teams !';
+const nm='MatchDay-J'+journeeOf(m)+'-'+(m.date||'');const save=async(kind)=>{try{if(!DL)throw{};let data,fn;if(kind==='pdf'){data=await pdfFrom(cv);fn=nm+'.pdf'}else{data=await new Promise(r=>cv.toBlob(r,'image/png'));fn=nm+'.png'}await DL.save({filename:fn,data})}catch(e){$('pstMsg').textContent=e&&e.code==='declined'?'Téléchargement annulé.':'Téléchargement impossible ici : fais un clic droit (ou appui long) sur l’image pour l’enregistrer.'}};
+$('pstPng').disabled=$('pstPdf').disabled=false;$('pstPng').onclick=()=>save('png');$('pstPdf').onclick=()=>save('pdf')}catch(e){$('pstMsg').textContent='Impossible de préparer l’affiche.'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-poster]');if(b)openPoster(b.dataset.poster)});
 /* TIRAGE DES ÉQUIPES */
 function sessMatch(s){return s&&s.matchId?matches.find(m=>m.id===s.matchId):null}
 function teamsBlock(s){const m=sessMatch(s);if(!m)return'';const col=(nm,ids,c)=>`<div class="tcol ${c}"><h4>${esc(nm)}</h4>${ids.map(id=>`<p>${av(id)}<span>${esc(pName(id))}</span></p>`).join('')}</div>`;
-return`<div class="tblk"><div class="tblk-h"><b>Les équipes sont faites</b><button type="button" class="link" data-replay="${esc(m.id)}">Revoir le tirage</button></div><div class="tgrid">${col(m.nameA||'Bleue',m.teamA||[],'a')}${col(m.nameB||'Rouge',m.teamB||[],'b')}</div></div>`}
+return`<div class="tblk"><div class="tblk-h"><b>Les équipes sont faites</b><span class="tblk-a"><button type="button" class="btn sm" data-poster="${esc(m.id)}">Affiche Match Day</button><button type="button" class="link" data-replay="${esc(m.id)}">Revoir le tirage</button></span></div><div class="tgrid">${col(m.nameA||'Bleue',m.teamA||[],'a')}${col(m.nameB||'Rouge',m.teamB||[],'b')}</div></div>`}
 let revealing=false;
 function seenKey(id){return'efl-tirage-'+id}
 function checkReveal(){if(revealing)return;const s=curSess(),m=sessMatch(s);if(!m||!(m.teamA||[]).length)return;let seen=false;try{seen=localStorage.getItem(seenKey(m.id))==='1'}catch(e){}if(!seen)reveal(m)}
@@ -726,13 +860,15 @@ ov.innerHTML=`<form class="lp-in fm-in"><h2 id="fmT">Ta fiche joueur</h2><p>Une 
 <div><label class="f" for="fmNu">Numéro préféré</label><input id="fmNu" type="number" min="1" max="99" value="${esc(pr.numero||'')}"></div>
 <div><label class="f" for="fmCl">Club préféré</label><input id="fmCl" maxlength="40" placeholder="PSG, Barça…" value="${esc(pr.club||'')}"></div>
 <div class="full"><label class="f" for="fmOr">Origine (drapeau sur tes cartes)</label><select id="fmOr">${ORIG.map(([k,n])=>`<option value="${k}" ${(pr.origine||'')===k?'selected':''}>${esc(n)}</option>`).join('')}</select></div></div>
+<div class="full"><label class="f" for="fmPs">Ton PlayStyle+ (affiché sur tes cartes)</label><select id="fmPs"><option value="">— Celui de l’organisateur —</option>${['Frappe','Passe','Contrôle','Défense','Physique','Gardien'].map(c=>`<optgroup label="${c}">${PS.filter(x=>x[2]===c).map(x=>`<option value="${x[0]}" ${(pr.ps||[])[0]===x[0]?'selected':''}>${esc(x[1])}</option>`).join('')}</optgroup>`).join('')}</select><p class="sub" id="fmPsD" style="margin:6px 0 0"></p></div>
 <p class="msg" id="fmMsg" role="status"></p><button type="submit" class="lp-btn">Enregistrer ma fiche</button><button type="button" class="link fm-x">Plus tard</button></form>`;
 document.body.appendChild(ov);
+const psSync=()=>{const v=$('fmPs').value||PS_DEF[$('fmP').value]||'',x=PS.find(y=>y[0]===v);$('fmPsD').textContent=x?(($('fmPs').value?'':'Par défaut : ')+x[1]+' · '+x[3]):''};$('fmPs').addEventListener('change',psSync);$('fmP').addEventListener('change',psSync);psSync();
 if(!pr.origine){const g=natOf(pr.player||'');$('fmOr').value=g}
 $('fmP').onchange=()=>{const v=$('fmP').value;if(v&&v!=='__new'){if(!$('fmPr').value)$('fmPr').value=pName(v);$('fmOr').value=natOf(v)}};
 ov.querySelector('.fm-x').onclick=()=>{try{sessionStorage.setItem('fmLater','1')}catch(e){}ov.remove()};
 ov.querySelector('form').onsubmit=async e=>{e.preventDefault();const pl=$('fmP').value;if(!pl){$('fmMsg').textContent='Choisis ton nom.';return}
-const na=$('fmNa').value,data={player:pl==='__new'?null:pl,prenom:$('fmPr').value.trim().slice(0,30),nom:$('fmNo').value.trim().slice(0,40),annee:na?+na.slice(0,4):null,poste:$('fmPo').value,numero:$('fmNu').value?Math.max(1,Math.min(99,parseInt($('fmNu').value,10))):null,club:$('fmCl').value.trim().slice(0,40),origine:$('fmOr').value,at:Date.now()};
+const na=$('fmNa').value,data={player:pl==='__new'?null:pl,prenom:$('fmPr').value.trim().slice(0,30),nom:$('fmNo').value.trim().slice(0,40),annee:na?+na.slice(0,4):null,poste:$('fmPo').value,numero:$('fmNu').value?Math.max(1,Math.min(99,parseInt($('fmNu').value,10))):null,club:$('fmCl').value.trim().slice(0,40),origine:$('fmOr').value,ps:$('fmPs').value?[$('fmPs').value]:[],at:Date.now()};
 try{await fsRef.doc('profiles/'+uid).set(data);const u=firebase.auth().currentUser;await fsRef.doc('private/'+uid).set({email:(u&&u.email)||'',naissance:na||''});myProfile={id:uid,...data};
 if(data.player){$('me').value=data.player;$('me').onchange()}ov.remove();renderAll()}catch(err){$('fmMsg').textContent='Enregistrement impossible : '+(err.code||err.message)}}}
 function ageOf(pr){if(!pr||!pr.annee)return'';return(new Date().getFullYear()-pr.annee)+' ans'}
@@ -740,10 +876,10 @@ function ageOf(pr){if(!pr||!pr.annee)return'';return(new Date().getFullYear()-pr
 const PABR={Gardien:'GB','Défenseur':'DEF',Milieu:'MIL',Attaquant:'ATT',Polyvalent:'POL'};
 function goldCard(id,st){const pr=profOf(id)||{},u=pPhoto(id);
 return`<div class="potm gold" role="img" aria-label="Carte or de ${esc(pName(id))}"><div class="in">${u?`<img class="ph" src="${u}" alt="">`:''}
-<div class="mo"><b>${pr.numero?esc(pr.numero):'–'}</b><span>${esc(PABR[pr.poste]||'')}</span><i></i>${flagOf(id)}</div>
+<div class="mo"><b>${pr.numero?esc(pr.numero):'–'}</b><span>${esc(PABR[pr.poste]||'')}</span><i></i></div>${psBadges(id)}
 <div class="bot"><span class="nm">${esc(pName(id))}</span>
 <div class="st"><div><em>MATCHS</em><strong>${st.j}</strong></div><div><em>VICT.</em><strong>${st.w}</strong></div><div><em>VOTES</em><strong>${st.votes}</strong></div><div><em>MVP</em><strong>${st.mvp}</strong></div></div>
-${lockup()}</div></div></div>`}
+${trio(id,1)}</div></div></div>`}
 
 function openFiche(id){const pr=profOf(id)||{},st=stats(matches).find(r=>r.id===id)||{j:0,w:0,d:0,l:0,pts:0,votes:0,mvp:0};
 const ms=matches.filter(m=>m.result&&((m.teamA||[]).includes(id)||(m.teamB||[]).includes(id))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
@@ -752,7 +888,7 @@ const orig=(ORIG.find(o=>o[0]===natOf(id))||[])[1]||'';const u=pPhoto(id);
 const ov=document.createElement('div');ov.className='lp fc';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Fiche de '+pName(id));
 ov.innerHTML=`<div class="lp-in fc-in"><button type="button" class="link fc-x" aria-label="Fermer">✕</button>
 <div class="fc-card">${goldCard(id,st)}</div><div class="fc-top"><div class="fc-id"><p class="fc-full">${esc([pr.prenom,pr.nom].filter(Boolean).join(' '))}</p><p class="fc-fl">${flagOf(id)}<span>${esc(orig)}</span></p></div></div>
-<dl class="fc-info">${[['Poste',pr.poste],['Âge',ageOf(pr)],['Club préféré',pr.club]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')||'<p class="sub">Fiche pas encore remplie.</p>'}</dl>
+${psOf(id).map(k=>{const x=PS.find(y=>y[0]===k);return`<div class="fc-ps">${psSvg(k)}<div><b>PlayStyle+ · ${esc(x[1])}</b><span>${esc(x[3])}</span></div></div>`}).join('')}<dl class="fc-info">${[['Poste',pr.poste],['Âge',ageOf(pr)],['Club préféré',pr.club]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')||'<p class="sub">Fiche pas encore remplie.</p>'}</dl>
 <div class="fc-st">${[['Matchs',st.j],['Victoires',st.w],['Nuls',st.d],['Défaites',st.l],['Points',st.pts],['Votes MVP',st.votes],['MVP',st.mvp]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
 ${ms.length?`<h3>Derniers matchs</h3><ul class="fc-ms">${ms.map(m=>`<li><span class="r ${res(m)}">${res(m)}</span>${esc(fmtDate(m.date))}${m.scoreA!=null?` · ${m.scoreA}-${m.scoreB}`:''}</li>`).join('')}</ul>`:'<p class="sub">Pas encore de match joué.</p>'}</div>`;
 document.body.appendChild(ov);const close=()=>ov.remove();ov.querySelector('.fc-x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});ov.addEventListener('keydown',e=>{if(e.key==='Escape')close()});ov.querySelector('.fc-x').focus()}
