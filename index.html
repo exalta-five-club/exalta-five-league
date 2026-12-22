@@ -103,6 +103,7 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
 <a href="#voter" data-tab="voter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lf">Voter</span><span class="ls">Voter</span></a>
 <a href="#mvp" data-tab="mvp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM5 5H3v2a4 4 0 0 0 4 4M19 5h2v2a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lf">MVP du match</span><span class="ls">MVP</span></a>
 <a href="#mois" data-tab="mois"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lf">Classement et joueur du mois</span><span class="ls">Classement</span></a>
+<a href="#club" data-tab="club"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L2.5 6.5 5 11l2-1v11h10V10l2 1 2.5-4.5L16 3a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lf">Le club</span><span class="ls">Club</span></a>
 <a href="#orga" data-tab="orga" id="orgaTab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lf">Organisateur</span><span class="ls">Orga</span></a>
 </nav>
 </div>
@@ -401,6 +402,36 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 <form id="newPlayer" class="row"><input type="text" id="pName" placeholder="Prénom ou surnom" aria-label="Nom du joueur" required><button type="submit">Ajouter</button></form>
 </div>
 </section>
+<style>
+.club-h{display:flex;align-items:center;gap:22px;margin-bottom:22px}.club-h img{width:132px;height:132px;flex:none}
+.club-h h2{font-size:clamp(30px,5vw,44px)}.club-h p{margin:0;color:var(--soft);max-width:60ch;text-wrap:pretty}
+.mj{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:26px;align-items:center}
+.mj-s{position:relative;height:clamp(360px,58vh,600px);border-radius:16px;background:radial-gradient(circle at 50% 42%,#ffffff,#dfe6f6 78%);overflow:hidden}
+.mj-s .mj-l{position:absolute;inset:0;display:grid;place-items:center;color:#4a5585;text-align:center;padding:20px}
+.mj h3,.hist h3{font-size:24px;line-height:1.15;margin:0 0 6px}.mj .f{margin-top:14px}.mj input{max-width:none!important;text-transform:uppercase}
+.mj-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.mj-b button{flex:1 1 auto}.mj-b .primary{flex:1 1 100%}
+.hist{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.hist h3{font-size:20px}.hist p{margin:0;text-wrap:pretty}.hist div{border-top:3px solid var(--teal);padding-top:14px}
+.blas{margin:30px 0 0;color:var(--soft);max-width:75ch;text-wrap:pretty}
+@media(max-width:760px){.mj,.hist{grid-template-columns:minmax(0,1fr);gap:20px}.club-h{gap:14px;align-items:flex-start}.club-h img{width:84px;height:84px}.mj-s{height:min(58vh,430px)}}
+</style>
+<section data-view="club">
+<div class="panel">
+<div class="club-h"><img src="crest-1024.png" alt="Blason EXALTA Five Club"><div><h2>EXALTA Five Club</h2><p>Un club de five lancé par des alternants d’EXALTA, ouvert à tous les collègues.</p></div></div>
+<div class="mj">
+<div class="mj-s" id="mjS"><div class="mj-l" id="mjL">Chargement du maillot…</div></div>
+<div><h3>Ton maillot domicile 26/27</h3><p class="sub" style="margin:0">Écris ton nom et ton numéro, puis fais tourner le maillot avec le doigt ou la souris.</p>
+<label class="f" for="mjN">Nom</label><input type="text" id="mjN" maxlength="14" autocomplete="off" placeholder="Ton nom">
+<label class="f" for="mjK">Numéro</label><input type="text" id="mjK" maxlength="2" inputmode="numeric" autocomplete="off" placeholder="10" style="max-width:110px!important">
+<div class="mj-b"><button type="button" data-mj="face">Face</button><button type="button" data-mj="dos">Dos</button><button type="button" data-mj="spin">Rotation</button><button type="button" class="primary" data-mj="dl">Télécharger l’image</button></div><p class="msg" id="mjM" role="status"></p></div>
+</div>
+<div class="hist">
+<div><h3>Au départ, des alternants</h3><p>Le club est né chez EXALTA d’une idée d’alternants : réunir les collègues sur un terrain de five et taper le ballon ensemble.</p></div>
+<div><h3>Le groupe s’agrandit</h3><p>Alternants, collègues de tous les âges, débutants et anciens joueurs : tout le monde a sa place. On se retrouve au Five Arena de Meaux, avec des équipes mélangées à chaque match.</p></div>
+<div><h3>Janvier 2027, la league</h3><p>Le club passe à la vitesse supérieure avec l’EXALTA Five League : des saisons de 7 journées, un classement, un MVP à chaque match et un Roi des croissants.</p></div>
+</div>
+<p class="blas"><b style="color:var(--ink)">Le blason.</b> Au centre, le E d’EXALTA en trois bandes turquoise, posé sur un ballon. Autour, le nom du club : EXALTA Five Club.</p>
+</div>
+</section>
 </main>
 <footer class="wrap" style="padding:0 16px 40px;color:var(--soft);font-size:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span id="authInfo"></span><button type="button" id="loginBtn">Se connecter avec Google</button><button type="button" id="ficheBtn" hidden>Ma fiche joueur</button><button type="button" id="logoutBtn" hidden>Se déconnecter</button></footer>
 
@@ -421,7 +452,21 @@ const av=id=>{const u=pPhoto(id);return u?`<img class="av" src="${u}" alt="">`:`
 const status=t=>{$('status').textContent=t;$('status').hidden=!t};
 
 /* tabs */
-const tabs=['five','voter','mvp','mois','orga'];
+/* ===== le club : maillot 3D ===== */
+let mjV=null,mjGo=false,mjTouched=false;
+function mjClean(){const n=$('mjN').value.toLocaleUpperCase('fr').trim(),k=$('mjK').value.replace(/[^0-9]/g,'').slice(0,2);if($('mjK').value!==k)$('mjK').value=k;return[n,k]}
+function mjFill(){if(mjTouched)return;let s=null;try{s=JSON.parse(localStorage.getItem('efl-maillot')||'null')}catch(e){}
+if(s){$('mjN').value=s[0]||'';$('mjK').value=s[1]||'';return}
+const id=$('me')&&$('me').value,p=id&&players.find(x=>x.id===id);if(p){$('mjN').value=String(p.name||'').toUpperCase().slice(0,14);$('mjK').value=String(numOf(id)||'')}}
+async function mjOpen(){mjFill();if(mjV){mjV.set(...mjClean());return}if(mjGo)return;mjGo=true;$('mjL').textContent='Chargement du maillot…';
+try{const m=await import('./maillot3d.js');const[n,k]=mjClean();mjV=await m.maillot3D($('mjS'),{crest:'crest-1024.png',word:'exalta.png',fa:'five-arena.png',efl:'efl-dark.png',nom:n,num:k});$('mjL').hidden=true;$('mjL').style.display='none';mjV.set(...mjClean());
+const c=$('mjS').querySelector('canvas');if(c)c.setAttribute('aria-label','Maillot domicile EXALTA en 3D. Flèches gauche et droite pour le tourner.')}
+catch(e){mjGo=false;$('mjL').innerHTML='<div>Le maillot 3D ne s’affiche pas sur cet appareil.<br><button type="button" id="mjR" style="margin-top:12px">Réessayer</button></div>';$('mjR').onclick=()=>{$('mjS').querySelectorAll('canvas').forEach(x=>x.remove());mjOpen()}}}
+let mjT=0;['mjN','mjK'].forEach(i=>{$(i).addEventListener('input',()=>{mjTouched=true;const v=mjClean();try{localStorage.setItem('efl-maillot',JSON.stringify(v))}catch(e){}clearTimeout(mjT);mjT=setTimeout(()=>{if(mjV){mjV.set(...v);mjV.dos()}},90)});$(i).addEventListener('focus',()=>{if(mjV)mjV.dos()})});
+document.querySelectorAll('[data-mj]').forEach(b=>b.onclick=()=>{if(!mjV)return;const a=b.dataset.mj;if(a==='dl'){mjV.photo().toBlob(async bl=>{if(!bl)return;const nm='maillot-'+((mjClean()[0]||'exalta').toLowerCase().replace(/[^a-z0-9]+/g,'-'))+'.png';try{if(!DL)throw{};await DL.save({filename:nm,data:bl});$('mjM').textContent='Image enregistrée.'}catch(e){$('mjM').textContent=e&&e.code==='declined'?'Téléchargement annulé.':'Téléchargement impossible ici.'}},'image/png')}else mjV[a]()});
+function mjRoute(){if(location.hash==='#club')mjOpen()}
+addEventListener('hashchange',mjRoute);setTimeout(mjRoute,0);
+const tabs=['five','voter','mvp','mois','club','orga'];
 function route(){let h=location.hash.slice(1);if(!tabs.includes(h)||(h==='orga'&&!admin))h='five';
 document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===h));
 document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.tab===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
