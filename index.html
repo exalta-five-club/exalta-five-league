@@ -432,6 +432,22 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 <p class="blas"><b style="color:var(--ink)">Le blason.</b> Au centre, le E d’EXALTA en trois bandes turquoise, posé sur un ballon. Autour, le nom du club : EXALTA Five Club.</p>
 </div>
 </section>
+<style>
+/* ===== indicateurs joueur ===== */
+.sx{margin:16px 0 14px;text-align:left}.sx h3{font-size:18px;margin:0 0 10px}
+.sx-top{display:flex;align-items:center;gap:18px}
+.sx-ring{position:relative;width:116px;height:116px;flex:none}.sx-ring svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+.sx-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.sx-ring b{font-size:28px;font-variant-numeric:tabular-nums}.sx-ring span{font-size:12px;color:#4a5585}
+.sx-j{flex:1;min-width:0}.sx-j p{margin:0}.sx-j .n{font-size:20px;font-weight:700}
+.sx-vnd{display:flex;gap:3px;height:10px;margin:10px 0 6px}.sx-vnd i{display:block;border-radius:4px;min-width:6px}
+.sx-lg{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:#4a5585}.sx-lg b{color:#101b52}
+.sx-g{display:grid;gap:12px;margin:18px 0}.sx-g .l{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:700}.sx-g .l b{font-variant-numeric:tabular-nums}.sx-g small{display:block;font-size:13px;color:#4a5585;line-height:1.35;margin-top:4px}
+.sx-b{height:10px;border-radius:5px;background:#e6ebf5;overflow:hidden;margin-top:5px}.sx-b i{display:block;height:100%;border-radius:5px;min-width:6px}
+.sx-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sx-t div{background:#f1f5fb;border-radius:10px;padding:9px 6px;text-align:center}.sx-t b{display:block;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}.sx-t span{font-size:12.5px;color:#4a5585;line-height:1.25;display:block}
+.sx-d{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.sx-d li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #dfe5f1;padding-top:8px}.sx-d span{color:#4a5585;font-size:14px}.sx-d b{text-align:right}
+.pct{display:inline-block;min-width:52px;text-align:center;border-radius:7px;padding:2px 7px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.scroll th,.scroll td{padding-left:3px!important;padding-right:3px!important}.scroll .pct{min-width:0;padding:2px 5px;font-size:14px}.scroll .plink{gap:5px}}
+</style>
 </main>
 <footer class="wrap" style="padding:0 16px 40px;color:var(--soft);font-size:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span id="authInfo"></span><button type="button" id="loginBtn">Se connecter avec Google</button><button type="button" id="ficheBtn" hidden>Ma fiche joueur</button><button type="button" id="logoutBtn" hidden>Se déconnecter</button></footer>
 
@@ -678,7 +694,32 @@ await DL.save({filename:fn,data});say(b.dataset.f==='pdf'?'PDF enregistré : ouv
 catch(err){say(err&&err.code==='declined'?'Téléchargement annulé.':'Le téléchargement n’a pas marché ici. Essaie depuis un navigateur sur ordinateur.')}finally{b.disabled=false}});
 
 /* MOIS */
-function tableOf(table){return`<div class="scroll"><table><thead><tr><th>#</th><th>Joueur</th><th style="text-align:right" title="Matchs joués">J</th><th style="text-align:right" title="Gagnés">G</th><th style="text-align:right" title="Nuls">N</th><th style="text-align:right" title="Perdus">P</th><th style="text-align:right">Pts</th><th style="text-align:right" title="Points de vote MVP">Votes</th><th style="text-align:right">MVP</th></tr></thead><tbody>${table.map((r,i)=>`<tr><td>${i+1}</td><td><button type="button" class="plink" data-fiche="${esc(r.id)}">${av(r.id)}${esc(pName(r.id))}</button></td><td class="n">${r.j}</td><td class="n">${r.w}</td><td class="n">${r.d}</td><td class="n">${r.l}</td><td class="n" style="color:var(--tealtxt)">${r.pts}</td><td class="n">${r.votes}</td><td class="n">${r.mvp}</td></tr>`).join('')}</tbody></table></div>`}
+/* ===== indicateurs joueur ===== */
+// 0 % = rouge, 50 % = jaune, 100 % = vert
+const pcH=p=>Math.round(Math.max(0,Math.min(100,p))*1.35),pcBar=p=>`hsl(${pcH(p)} 72% 42%)`;
+const pcTag=p=>p==null?'<span style="color:var(--soft)">–</span>':`<span class="pct" style="background:hsl(${pcH(p)} 78% 87%);color:hsl(${pcH(p)} 85% 21%)">${p}%</span>`;
+const winPct=r=>{const n=r.w+r.d+r.l;return n?Math.round(r.w/n*100):null};
+function indic(id){const side=m=>(m.teamA||[]).includes(id)?'A':(m.teamB||[]).includes(id)?'B':'';
+const all=matches.filter(m=>m.result&&m.date).sort((a,b)=>a.date.localeCompare(b.date)||(a.drawnAt||0)-(b.drawnAt||0)),ms=all.filter(side),n=ms.length;
+const r={n,w:0,d:0,l:0,bp:0,bc:0,nb:0,mvp:0,vp:0,top3:0,nv:0,serie:'',ami:null,noire:null};const duo={},duel={},seq=[];
+for(const m of ms){const s=side(m),x=m.result==='N'?'N':m.result===s?'V':'D';seq.push(x);r[x==='V'?'w':x==='N'?'d':'l']++;
+if(m.scoreA!=null&&m.scoreB!=null){r.nb++;r.bp+=+(s==='A'?m.scoreA:m.scoreB);r.bc+=+(s==='A'?m.scoreB:m.scoreA)}
+for(const o of (s==='A'?m.teamA:m.teamB)||[])if(o!==id){const q=duo[o]||(duo[o]=[0,0]);q[0]++;if(x==='V')q[1]++}
+for(const o of (s==='A'?m.teamB:m.teamA)||[]){const q=duel[o]||(duel[o]=[0,0]);q[0]++;if(x==='D')q[1]++}
+const t=tally(m.id);if(t.length&&!m.open){r.nv++;const i=t.findIndex(y=>y.id===id);if(i===0)r.mvp++;if(i>=0&&i<3)r.top3++;if(i>=0)r.vp+=t[i].pts}}
+if(n){const f=seq[n-1];let k=0;while(k<n&&seq[n-1-k]===f)k++;r.serie=k+' '+({V:'victoire',N:'nul',D:'défaite'})[f]+(k>1?'s':'');r.serieP=f==='V'?100:f==='N'?50:0;
+r.win=Math.round(r.w/n*100);r.inv=Math.round((r.w+r.d)/n*100);if(r.nv)r.t3=Math.round(r.top3/r.nv*100);
+const best=(o,min)=>Object.entries(o).filter(([k,q])=>q[0]>=2&&q[1]>=min&&q[1]/q[0]>=.5&&players.some(p=>p.id===k)).sort((a,b)=>b[1][1]/b[1][0]-a[1][1]/a[1][0]||b[1][0]-a[1][0])[0];r.ami=best(duo,1);r.noire=best(duel,2)}
+return r}
+function indicHtml(id){const r=indic(id);if(!r.n)return'<div class="sx"><h3>Statistiques</h3><p class="sub" style="margin:0">Les stats s’afficheront après son premier match.</p></div>';
+const C=2*Math.PI*50,g=(t,p,s)=>`<div><div class="l"><span>${t}</span><b>${p}%</b></div><div class="sx-b"><i style="width:${p}%;background:${pcBar(p)}"></i></div><small>${s}</small></div>`,s=n=>n>1?'s':'';
+const df=r.nb?(r.bp-r.bc)/r.nb:null,nf=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1}),tot=stats(matches).find(x=>x.id===id)||{pts:0,votes:0};
+return`<div class="sx"><h3>Statistiques</h3><div class="sx-top"><div class="sx-ring" role="img" aria-label="${r.win}% de victoires"><svg viewBox="0 0 116 116"><circle cx="58" cy="58" r="50" fill="none" stroke="#e6ebf5" stroke-width="11"/><circle cx="58" cy="58" r="50" fill="none" stroke="${pcBar(r.win)}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${r.win?C*r.win/100:.1} ${C}"/></svg><div aria-hidden="true"><b>${r.win}%</b><span>victoires</span></div></div>
+<div class="sx-j"><p class="n">${r.n} match${r.n>1?'s':''} joué${s(r.n)}</p><div class="sx-vnd" aria-hidden="true">${[[r.w,100],[r.d,50],[r.l,0]].filter(x=>x[0]).map(([n,p])=>`<i style="flex:${n};background:${pcBar(p)}"></i>`).join('')}</div><p class="sx-lg"><span><b>${r.w}</b> gagné${s(r.w)}</span><span><b>${r.d}</b> nul${s(r.d)}</span><span><b>${r.l}</b> perdu${s(r.l)}</span></p></div></div>
+<div class="sx-g">${g('Invaincu',r.inv,'Matchs gagnés ou nuls')}${r.nv?g('Dans le top 3 MVP',r.t3,`${r.top3} fois sur ${r.nv} vote${s(r.nv)}`):''}</div>
+<div class="sx-t">${[[r.serie,'Série en cours',pcBar(r.serieP).replace('42%','32%')],[r.mvp,'MVP du match'],[tot.votes,'Points de vote'],[tot.pts,'Points au classement'],...(r.nb?[[nf(r.bp/r.nb),'Buts de son équipe par match'],[(df>0?'+':'')+nf(df),'Écart moyen au score',pcBar(df>0?100:df<0?0:50).replace('42%','32%')]]:[])].map(([v,k,c],i)=>`<div><b style="${c?'color:'+c+';':''}${i?'':'font-size:16px;line-height:25px'}">${v}</b><span>${k}</span></div>`).join('')}</div>
+${r.ami||r.noire?`<ul class="sx-d">${r.ami?`<li><span>Meilleur coéquipier</span><b>${esc(pName(r.ami[0]))} · ${r.ami[1][1]} gagné${s(r.ami[1][1])} sur ${r.ami[1][0]}</b></li>`:''}${r.noire?`<li><span>Bête noire</span><b>${esc(pName(r.noire[0]))} · ${r.noire[1][1]} perdus sur ${r.noire[1][0]}</b></li>`:''}</ul>`:''}</div>`}
+function tableOf(table){return`<div class="scroll"><table><thead><tr><th>#</th><th>Joueur</th><th style="text-align:right" title="Matchs joués">J</th><th style="text-align:right" title="Gagnés">G</th><th style="text-align:right" title="Nuls">N</th><th style="text-align:right" title="Perdus">P</th><th style="text-align:right" title="Pourcentage de victoires">% V</th><th style="text-align:right">Pts</th><th style="text-align:right" title="Points de vote MVP">Votes</th><th style="text-align:right">MVP</th></tr></thead><tbody>${table.map((r,i)=>`<tr><td>${i+1}</td><td><button type="button" class="plink" data-fiche="${esc(r.id)}">${av(r.id)}${esc(pName(r.id))}</button></td><td class="n">${r.j}</td><td class="n">${r.w}</td><td class="n">${r.d}</td><td class="n">${r.l}</td><td class="n">${pcTag(winPct(r))}</td><td class="n" style="color:var(--tealtxt)">${r.pts}</td><td class="n">${r.votes}</td><td class="n">${r.mvp}</td></tr>`).join('')}</tbody></table></div>`}
 function renderMois(){const sel=$('moSel'),cur=sel.value;const keys=[...new Set(matches.map(m=>monthKey(m.date)))].sort().reverse();
 sel.innerHTML=keys.map(k=>`<option value="${k}">${monthName(k)}</option>`).join('')+(keys.length?Array.from({length:nSeasons()},(_,i)=>`<option value="s${i+1}">Saison ${i+1} (POTS)</option>`).join(''):'');if(cur&&(keys.includes(cur)||isS(cur)))sel.value=cur;
 const k=sel.value,b=$('moBody');if(!k){b.innerHTML='<p class="empty">Pas encore de match.</p>';return}
@@ -1066,8 +1107,8 @@ const ov=document.createElement('div');ov.className='lp fc';ov.setAttribute('rol
 ov.innerHTML=`<div class="lp-in fc-in"><button type="button" class="link fc-x" aria-label="Fermer">✕</button>
 <div class="fc-card">${goldCard(id,st)}</div><div class="fc-top"><div class="fc-id"><p class="fc-full">${esc([pr.prenom,pr.nom].filter(Boolean).join(' '))}</p><p class="fc-fl">${flagOf(id)}<span>${esc(orig)}</span></p></div></div>
 ${psOf(id).map(k=>{const x=PS.find(y=>y[0]===k);return`<div class="fc-ps">${psSvg(k)}<div><b>PlayStyle+ · ${esc(x[1])}</b><span>${esc(x[3])}</span></div></div>`}).join('')}<dl class="fc-info">${[['Poste',pr.poste],['Âge',ageOf(pr)],['Club préféré',pr.club]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')||'<p class="sub">Fiche pas encore remplie.</p>'}</dl>
-<div class="fc-st">${[['Matchs',st.j],['Victoires',st.w],['Nuls',st.d],['Défaites',st.l],['Points',st.pts],['Votes MVP',st.votes],['MVP',st.mvp]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
-${ms.length?`<h3>Derniers matchs</h3><ul class="fc-ms">${ms.map(m=>`<li><span class="r ${res(m)}">${res(m)}</span>${esc(fmtDate(m.date))}${m.scoreA!=null?` · ${m.scoreA}-${m.scoreB}`:''}</li>`).join('')}</ul>`:'<p class="sub">Pas encore de match joué.</p>'}</div>`;
+${indicHtml(id)}
+${ms.length?`<h3>Derniers matchs</h3><ul class="fc-ms">${ms.map(m=>`<li><span class="r ${res(m)}">${res(m)}</span>${esc(fmtDate(m.date))}${m.scoreA!=null?` · ${(m.teamA||[]).includes(id)?m.scoreA+'-'+m.scoreB:m.scoreB+'-'+m.scoreA}`:''}</li>`).join('')}</ul>`:'<p class="sub">Pas encore de match joué.</p>'}</div>`;
 document.body.appendChild(ov);const close=()=>ov.remove();ov.querySelector('.fc-x').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});ov.addEventListener('keydown',e=>{if(e.key==='Escape')close()});ov.querySelector('.fc-x').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fiche]');if(b)openFiche(b.dataset.fiche)});
 function renderContacts(){const b=$('ctBox');if(!b)return;if(!admin){b.innerHTML='';return}
@@ -1106,7 +1147,7 @@ $('orgaTab').hidden=!admin;route();renderAuth();renderSeed();listen();listenProf
 auth.getRedirectResult().catch(e=>{$('authInfo').textContent='Erreur de connexion : '+(e.code||e.message)});
 $('loginBtn').onclick=async()=>{await googleLogin()};$('loginBtn').dataset.x=1;const _old=async()=>{const pr=new firebase.auth.GoogleAuthProvider();
 try{await auth.signInWithPopup(pr)}catch(e){const c=e.code||'';if(/popup-blocked|popup-closed-by-user|cancelled-popup|operation-not-supported|web-storage/.test(c)){try{await auth.signInWithRedirect(pr);return}catch(e2){$('authInfo').textContent='Erreur de connexion : '+(e2.code||e2.message)}}
-else $('authInfo').textContent='Erreur de connexion : '+(c||e.message)+(c==='auth/unauthorized-domain'?' (ajoute exalta-five-league.github.io dans Firebase > Authentication > Paramètres > Domaines autorisés)':c==='auth/operation-not-allowed'?' (active Google dans Firebase > Authentication > Méthode de connexion)':'')}};
+else $('authInfo').textContent='Erreur de connexion : '+(c||e.message)+(c==='auth/unauthorized-domain'?' (ajoute '+location.hostname+' dans Firebase > Authentication > Paramètres > Domaines autorisés)':c==='auth/operation-not-allowed'?' (active Google dans Firebase > Authentication > Méthode de connexion)':'')}};
 $('ficheBtn').onclick=()=>ficheForm();$('logoutBtn').onclick=async()=>{try{await auth.signOut()}catch(e){}};
 $('seedBtn').onclick=async()=>{const m=$('seedMsg');m.textContent='Import en cours…';let ok=0,err='';for(const [id,name] of SEED){try{await db.doc('players/'+id).set({name,photo:'photos/'+id+'.png'});ok++}catch(e){err=e.code||e.message}}m.textContent=err?(ok+' importés. Erreur : '+err+(err==='permission-denied'?' (vérifie les règles Firestore et que tu es connecté avec nrisco95@gmail.com)':'')):'16 joueurs importés !'};
 $('backupBtn').onclick=async()=>{const out={date:new Date().toISOString()};for(const c of ['players','matches','sessions','votes','rsvp']){const s=await fsRef.collection(c).get();out[c]=s.docs.map(d=>({id:d.id,...d.data()}))}
