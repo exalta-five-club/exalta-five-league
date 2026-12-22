@@ -2,7 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Five League">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
 <title>EXALTA Five League</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Mr+Dafoe&family=Anton&display=swap" rel="stylesheet">
@@ -235,7 +243,7 @@ body.ro #status{background:#fff6dc;color:#5a4300;border:1px solid #f0d58a;border
 .toast{background:#101b52;color:#fff;border:1px solid #4dc8b4;border-radius:14px;padding:12px 12px 12px 14px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 12px 30px rgba(6,11,44,.35);animation:tin .35s ease}
 .toast.out{opacity:0;transform:translateX(24px);transition:.25s}.toast .ti{font-size:24px;line-height:1}.toast b{display:block;font-size:15px}.toast p{margin:2px 0 8px;font-size:14px;color:#cfd6ff;line-height:1.35}
 .toast .go{background:#4dc8b4;color:#101b52;border:0;font-weight:700;border-radius:8px;min-height:36px;padding:0 14px}.toast .x{background:none;border:0;color:#aeb9e6;min-height:36px;min-width:36px;padding:0;margin-left:auto;flex:none}
-@keyframes tin{from{transform:translateX(30px);opacity:0}}@media(prefers-reduced-motion:reduce){.toast{animation:none}}@media(max-width:640px){#toasts{bottom:88px;right:10px;width:calc(100vw - 20px)}}
+@keyframes tin{from{transform:translateX(30px);opacity:0}}@media(prefers-reduced-motion:reduce){.toast{animation:none}}@media(max-width:640px){#toasts{bottom:calc(88px + env(safe-area-inset-bottom));right:10px;width:calc(100vw - 20px)}}
 .cal{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}.calb{background:#101b52;color:#fff;border:0;font-weight:700;border-radius:10px;min-height:44px;padding:0 16px}.calg{color:#101b52;font-weight:600}.calm{font-size:14px;color:#4a5275;flex-basis:100%}
 .fm .fg2>*{min-width:0}.fm input:not([type=file]),.fm select{box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:46px;font-size:16px;border:1px solid #cfd6ea;border-radius:10px;background-color:#f2f5fb;padding:0 12px;color:#101b52}.fm input[type=date]{-webkit-appearance:none;appearance:none;display:block;line-height:44px;text-align:left}.fm input::-webkit-date-and-time-value{text-align:left}.fm input[type=file]{max-width:100%}
 .phup{display:flex;gap:14px;align-items:center}.phprev{width:96px;height:128px;flex:none;display:grid;place-items:end center;overflow:hidden;font-size:34px;background:radial-gradient(ellipse at 50% 35%,#f6e39c,#e2c25e 55%,#b98d2a);clip-path:polygon(9% 0,91% 0,100% 6%,100% 86%,50% 100%,0 86%,0 6%)}.phprev span{align-self:center}.phprev img{width:100%;height:92%;object-fit:contain;object-position:bottom}
@@ -267,7 +275,7 @@ body.ro #status{background:#fff6dc;color:#5a4300;border:1px solid #f0d58a;border
 .prof-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .prof-btn:hover{background:rgba(255,255,255,.2)}nav a svg{display:none}nav a .ls{display:none}
 @media(max-width:640px){
-header{padding:12px 0 0}
+header{padding:calc(12px + env(safe-area-inset-top)) 0 0}
 .top{flex-wrap:nowrap;gap:10px;align-items:center}
 .logo{width:50px!important;height:50px!important}
 .ttl{gap:4px}.wm{height:20px!important}.fl{max-width:120px}
@@ -279,7 +287,7 @@ nav a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:cent
 nav a svg{display:block;width:22px;height:22px}nav a[hidden]{display:none!important}
 nav a .lf{display:none}nav a .ls{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 nav a[aria-current=page],nav a.on{color:#4dc8b4!important;background:rgba(77,200,180,.12)!important}
-body{padding-bottom:78px}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 main.wrap,.wrap{padding-left:10px!important;padding-right:10px!important}
 .panel{padding:16px!important;border-radius:14px!important}
 .when{font-size:22px!important}.count b{font-size:34px!important}
